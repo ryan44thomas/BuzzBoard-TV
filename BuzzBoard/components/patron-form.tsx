@@ -185,27 +185,30 @@ export function PatronForm({ screenId }: { screenId: string }) {
     setDuration(30)
   }
 
+async function createPngShoutoutAsset(): Promise<Keepsake> {
+    if (!previewRef.current) throw new Error('The preview is still preparing. Please try again.')
+    setExportStatus('Preparing a high-resolution PNG...')
+    await document.fonts.ready
+    const { toBlob } = await import('html-to-image')
+    const blob = await toBlob(previewRef.current, {
+      pixelRatio: 3,
+      cacheBust: true,
+      backgroundColor: '#090B12',
+    })
+    if (!blob) throw new Error('Could not create your image. Please try again.')
+    return {
+      file: new File([blob], 'buzzboard-shoutout.png', { type: 'image/png' }),
+      url: URL.createObjectURL(blob),
+    }
+  }
+
   async function createKeepsake(): Promise<Keepsake> {
     if (effect === 'static') {
-      if (!previewRef.current) throw new Error('The preview is still preparing. Please try again.')
-      setExportStatus('Preparing a high-resolution PNG…')
-      await document.fonts.ready
-      const { toBlob } = await import('html-to-image')
-      const blob = await toBlob(previewRef.current, {
-        pixelRatio: 3,
-        cacheBust: true,
-        backgroundColor: '#090B12',
-      })
-      if (!blob) throw new Error('Could not create your image. Please try again.')
-      return {
-        file: new File([blob], 'buzzboard-shoutout.png', { type: 'image/png' }),
-        url: URL.createObjectURL(blob),
-      }
+      return createPngShoutoutAsset()
     }
-
     if (typeof MediaRecorder === 'undefined' || !HTMLCanvasElement.prototype.captureStream) {
-      throw new Error('This browser cannot create the video keepsake. Try a current Safari or Chrome browser.')
-    }
+      return createPngShoutoutAsset()
+    }  
     setExportStatus('Recording a seamless 5.5-second loop…')
     await document.fonts.ready
     const canvas = document.createElement('canvas')
@@ -250,22 +253,46 @@ export function PatronForm({ screenId }: { screenId: string }) {
       if (elapsed < 5.5 && recorder.state === 'recording') requestAnimationFrame(render)
       else if (recorder.state === 'recording') recorder.stop()
     }
-    recorder.start(100)
-    requestAnimationFrame(render)
-    let blob: Blob
+let blob: Blob | null = null
     try {
+      recorder.start(100)
+      requestAnimationFrame(render)
       blob = await done
+    } catch {
+      blob = null
     } finally {
       stream.getTracks().forEach((track) => track.stop())
     }
-    if (!blob.size) throw new Error('The video was empty. Please try again.')
+
+    if (!blob || !blob.size) {
+      return createPngShoutoutAsset()
+    }
+
     const extension = mimeType.startsWith('video/mp4') ? 'mp4' : 'webm'
     return {
       file: new File([blob], `buzzboard-shoutout.${extension}`, { type: mimeType }),
       url: URL.createObjectURL(blob),
     }
+    }
+async function saveShoutoutToDevice(file: File, url: string) {
+  const nav = navigator as Navigator & {
+    canShare?: (data?: ShareData) => boolean
   }
-
+  if (nav.share && nav.canShare?.({ files: [file] })) {
+    try {
+      await nav.share({ files: [file], title: 'BuzzBoard Shoutout' })
+      return
+    } catch {
+      // User cancelled share sheet; fall through to download link
+    }
+  }
+  const link = document.createElement('a')
+  link.href = url
+  link.download = file.name
+  document.body.appendChild(link)
+  link.click()
+  link.remove()
+}
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const cleanMessage = message.trim()
