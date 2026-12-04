@@ -225,7 +225,7 @@ async function createPngShoutoutAsset(): Promise<Keepsake> {
     ].find((type) => MediaRecorder.isTypeSupported(type))
     if (!mimeType) {
       stream.getTracks().forEach((track) => track.stop())
-      throw new Error('This browser does not support MP4 or WebM video recording.')
+      return createPngShoutoutAsset()
     }
     const recorder = new MediaRecorder(stream, { mimeType })
     const chunks: BlobPart[] = []
