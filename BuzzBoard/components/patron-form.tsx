@@ -191,7 +191,7 @@ async function createPngShoutoutAsset(): Promise<Keepsake> {
     await document.fonts.ready
     const { toBlob } = await import('html-to-image')
     const blob = await toBlob(previewRef.current, {
-      pixelRatio: 3,
+      pixelRatio: 1.5,
       cacheBust: true,
       backgroundColor: '#090B12',
     })
