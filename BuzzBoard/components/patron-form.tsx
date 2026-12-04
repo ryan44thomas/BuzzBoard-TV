@@ -227,7 +227,9 @@ async function createPngShoutoutAsset(): Promise<Keepsake> {
       stream.getTracks().forEach((track) => track.stop())
       return createPngShoutoutAsset()
     }
-    const recorder = new MediaRecorder(stream, { mimeType })
+    let blob: Blob | null = null
+try {
+const recorder = new MediaRecorder(stream, { mimeType })
     const chunks: BlobPart[] = []
     const done = new Promise<Blob>((resolve, reject) => {
       recorder.ondataavailable = (event) => {
@@ -253,8 +255,6 @@ async function createPngShoutoutAsset(): Promise<Keepsake> {
       if (elapsed < 5.5 && recorder.state === 'recording') requestAnimationFrame(render)
       else if (recorder.state === 'recording') recorder.stop()
     }
-let blob: Blob | null = null
-    try {
       recorder.start(100)
       requestAnimationFrame(render)
       blob = await done
