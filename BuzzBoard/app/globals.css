@@ -432,6 +432,139 @@
   pointer-events: none;
 }
 
+.card-particle {
+  position: absolute;
+  top: -12%;
+  left: calc(var(--i, 0) * 8.5% + 4%);
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.card-particle:nth-child(1) { --i: 0; animation-delay: 0s; }
+.card-particle:nth-child(2) { --i: 1; animation-delay: 0.2s; }
+.card-particle:nth-child(3) { --i: 2; animation-delay: 0.4s; }
+.card-particle:nth-child(4) { --i: 3; animation-delay: 0.6s; }
+.card-particle:nth-child(5) { --i: 4; animation-delay: 0.8s; }
+.card-particle:nth-child(6) { --i: 5; animation-delay: 1s; }
+.card-particle:nth-child(7) { --i: 6; animation-delay: 0.15s; }
+.card-particle:nth-child(8) { --i: 7; animation-delay: 0.35s; }
+.card-particle:nth-child(9) { --i: 8; animation-delay: 0.55s; }
+.card-particle:nth-child(10) { --i: 9; animation-delay: 0.75s; }
+.card-particle:nth-child(11) { --i: 10; animation-delay: 0.95s; }
+.card-particle:nth-child(12) { --i: 11; animation-delay: 1.15s; }
+.card-particle:nth-child(n+13) { --i: 3; animation-delay: 0.5s; }
+
+.particle-0 { background: #ff4d8d; }
+.particle-1 { background: #00f0ff; }
+.particle-2 { background: #ffd166; }
+.particle-3 { background: #a855f7; }
+.particle-4 { background: #34d399; }
+.particle-5 { background: #fb923c; }
+
+/* Confetti falling */
+.effect-confetti .card-particle {
+  width: 9px;
+  height: 14px;
+  border-radius: 2px;
+  animation: confetti-fall 2.4s linear infinite;
+}
+
+/* Fireworks bursting across card */
+.effect-fireworks .card-particle {
+  top: 45%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  box-shadow: 0 0 10px currentColor;
+  animation: firework-burst 1.5s ease-out infinite;
+}
+.effect-fireworks .particle-0 { --tx: -110px; --ty: -85px; color: #ff4d8d; }
+.effect-fireworks .particle-1 { --tx: 115px; --ty: -80px; color: #00f0ff; }
+.effect-fireworks .particle-2 { --tx: -125px; --ty: 55px; color: #ffd166; }
+.effect-fireworks .particle-3 { --tx: 120px; --ty: 60px; color: #a855f7; }
+.effect-fireworks .particle-4 { --tx: 0px; --ty: -105px; color: #34d399; }
+.effect-fireworks .particle-5 { --tx: 0px; --ty: 95px; color: #fb923c; }
+
+/* Star shower drifting down & twinkling */
+.effect-star-shower .card-particle,
+.effect-star_shower .card-particle {
+  width: 12px;
+  height: 12px;
+  background: #fde047;
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  animation: star-fall 2.2s linear infinite;
+}
+
+/* Flames rising from bottom */
+.effect-flames .card-particle {
+  top: auto;
+  bottom: -10%;
+  width: 14px;
+  height: 22px;
+  border-radius: 50% 50% 25% 25%;
+  background: radial-gradient(circle at 50% 75%, #fff3b0 0%, #ff9f1c 45%, #ff2a00 85%, transparent 100%);
+  filter: blur(0.5px);
+  animation: flame-rise 1.2s ease-in infinite;
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(-10px) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(280px) rotate(540deg);
+    opacity: 0.15;
+  }
+}
+
+@keyframes firework-burst {
+  0% {
+    transform: translate(0, 0) scale(0.4);
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--tx, 80px), var(--ty, -60px)) scale(1.3);
+    opacity: 0;
+  }
+}
+
+@keyframes star-fall {
+  0% {
+    transform: translateY(-12px) rotate(0deg) scale(0.8);
+    opacity: 0.95;
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(130px) rotate(180deg) scale(1.15);
+  }
+  100% {
+    transform: translateY(270px) rotate(360deg) scale(0.75);
+    opacity: 0;
+  }
+}
+
+@keyframes flame-rise {
+  0% {
+    transform: translateY(0) scaleX(1);
+    opacity: 0.9;
+  }
+  60% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(-150px) scaleX(0.55);
+    opacity: 0;
+  }
+}
+
 .shoutout-content {
   position: relative;
   z-index: 2;
@@ -509,20 +642,6 @@
   animation: content-disco 0.9s steps(2, end) infinite;
 }
 
-.effect-fireworks,
-.effect-confetti,
-.effect-star-shower,
-.effect-flames {
-  animation: card-ambient-pulse 2s ease-in-out infinite;
-}
-
-.effect-fireworks .shoutout-content,
-.effect-confetti .shoutout-content,
-.effect-star-shower .shoutout-content,
-.effect-flames .shoutout-content {
-  animation: content-subtle-float 2s ease-in-out infinite;
-}
-
 @keyframes content-zoom-slam {
   0% { transform: scale(0.92); }
   100% { transform: scale(1.06); }
@@ -545,31 +664,14 @@
   50% { filter: hue-rotate(90deg) saturate(1.6); }
 }
 
-@keyframes content-subtle-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-4px); }
-}
-
-@keyframes card-ambient-pulse {
-  0%, 100% { box-shadow: inset 0 0 24px rgba(0, 240, 255, 0.14), 0 0 20px rgba(255, 42, 133, 0.25); }
-  50% { box-shadow: inset 0 0 36px rgba(255, 215, 0, 0.24), 0 0 32px rgba(0, 240, 255, 0.35); }
-}
-
-@keyframes fire-edge-roar {
-  0%, 100% {
-    box-shadow:
-      inset 0 0 24px rgba(255, 70, 0, 0.75),
-      inset 0 12px 22px rgba(255, 190, 40, 0.55),
-      0 0 22px rgba(255, 80, 15, 0.85),
-      0 0 42px rgba(255, 165, 25, 0.45);
-  }
-  50% {
-    box-shadow:
-      inset 0 0 34px rgba(255, 45, 0, 0.9),
-      inset 0 18px 28px rgba(255, 225, 80, 0.72),
-      0 0 32px rgba(255, 110, 10, 0.95),
-      0 0 56px rgba(255, 200, 45, 0.6);
-  }
+/* Golden Vegas Bulbs */
+.shoutout-card.border-vegas-bulbs,
+.shoutout-card.border-vegas_bulbs {
+  border: 4px dashed #fbbf24;
+  box-shadow:
+    inset 0 0 18px rgba(251, 191, 36, 0.45),
+    0 0 18px rgba(245, 158, 11, 0.7),
+    0 0 32px rgba(251, 191, 36, 0.35);
 }
 
 /* Custom borders without boxy fallback border underneath */
@@ -596,57 +698,41 @@
   box-shadow: none;
 }
 
-/* Vector SVG Roses */
+/* Clean Rose medallions */
 .shoutout-card.border-roses {
-  border-image-source: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'><circle cx='30' cy='30' r='17' fill='%23e11d48'/><circle cx='30' cy='30' r='11' fill='%23be123c' stroke='%23fda4af' stroke-width='2'/><path d='M30 19 C36 19, 39 25, 35 30 C32 34, 25 33, 25 28' fill='none' stroke='%23ffe4e6' stroke-width='2.2' stroke-linecap='round'/><path d='M12 44 C8 50, 14 55, 20 51' fill='%2316a34a'/><path d='M48 44 C52 50, 46 55, 40 51' fill='%2316a34a'/></svg>");
-  border-image-slice: 20;
+  border-image-source: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'><circle cx='32' cy='32' r='18' fill='%23be123c'/><circle cx='32' cy='32' r='12' fill='%23e11d48' stroke='%23fda4af' stroke-width='2'/><path d='M32 22 C37 22, 40 27, 36 32 C33 35, 27 34, 27 29' fill='none' stroke='%23ffe4e6' stroke-width='2.2' stroke-linecap='round'/><circle cx='14' cy='50' r='5' fill='%2316a34a'/><circle cx='50' cy='50' r='5' fill='%2316a34a'/></svg>");
+  border-image-slice: 0 fill;
+  border-image-width: 18px;
   border-image-repeat: round;
   box-shadow: none;
 }
 
-/* Vector SVG Sunflowers */
+/* Distinct Sunflower with brown seed center & yellow petals */
 .shoutout-card.border-sunflowers {
-  border-image-source: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'><g fill='%23facc15'><ellipse cx='30' cy='10' rx='5' ry='9'/><ellipse cx='30' cy='50' rx='5' ry='9'/><ellipse cx='10' cy='30' rx='9' ry='5'/><ellipse cx='50' cy='30' rx='9' ry='5'/><ellipse cx='16' cy='16' rx='5' ry='9' transform='rotate(-45 16 16)'/><ellipse cx='44' cy='16' rx='5' ry='9' transform='rotate(45 44 16)'/><ellipse cx='16' cy='44' rx='5' ry='9' transform='rotate(45 16 44)'/><ellipse cx='44' cy='44' rx='5' ry='9' transform='rotate(-45 44 44)'/></g><circle cx='30' cy='30' r='11' fill='%2378350f' stroke='%23fde047' stroke-width='2'/></svg>");
-  border-image-slice: 20;
+  border-image-source: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'><g fill='%23facc15'><ellipse cx='32' cy='10' rx='5' ry='9'/><ellipse cx='32' cy='54' rx='5' ry='9'/><ellipse cx='10' cy='32' rx='9' ry='5'/><ellipse cx='54' cy='32' rx='9' ry='5'/><ellipse cx='16' cy='16' rx='5' ry='9' transform='rotate(-45 16 16)'/><ellipse cx='48' cy='16' rx='5' ry='9' transform='rotate(45 48 16)'/><ellipse cx='16' cy='48' rx='5' ry='9' transform='rotate(45 16 48)'/><ellipse cx='48' cy='48' rx='5' ry='9' transform='rotate(-45 48 48)'/></g><circle cx='32' cy='32' r='11' fill='%235c2d0c' stroke='%23eab308' stroke-width='2'/></svg>");
+  border-image-slice: 0 fill;
+  border-image-width: 18px;
   border-image-repeat: round;
   box-shadow: none;
 }
 
-/* Vector SVG Birthday Cakes */
+/* Birthday Cake with pink tiers, white frosting & lit candle */
 .shoutout-card.border-birthday-cakes {
-  border-image-source: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'><rect x='12' y='28' width='36' height='22' rx='4' fill='%23f472b6' stroke='%23fbcfe8' stroke-width='2'/><path d='M12 34 Q18 40 24 34 T36 34 T48 34' fill='none' stroke='%23ffffff' stroke-width='2.5'/><rect x='27' y='15' width='6' height='13' rx='1.5' fill='%23fde047'/><path d='M30 7 C33 10, 33 14, 30 15 C27 14, 27 10, 30 7 Z' fill='%23fb923c'/></svg>");
-  border-image-slice: 20;
+  border-image-source: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'><rect x='14' y='34' width='36' height='18' rx='4' fill='%23ec4899' stroke='%23fbcfe8' stroke-width='2'/><rect x='20' y='23' width='24' height='12' rx='3' fill='%23f472b6' stroke='%23ffffff' stroke-width='1.5'/><rect x='30' y='11' width='4' height='12' rx='1' fill='%23fde047'/><path d='M32 4 C35 7, 35 10, 32 11 C29 10, 29 7, 32 4 Z' fill='%23ff6a1a'/></svg>");
+  border-image-slice: 0 fill;
+  border-image-width: 18px;
   border-image-repeat: round;
   box-shadow: none;
 }
 
-/* Fiery perimeter glow + tongue-like flames without boxy border */
+/* Perimeter-only fire glow without covering the card interior */
 .shoutout-card.border-fire-edge,
 .shoutout-card.border-fire_edge {
-  border: 3px solid #ff6a1a;
-  background-clip: padding-box;
-  animation: fire-edge-roar 1.1s ease-in-out infinite;
-}
-
-.shoutout-card.border-fire-edge::after,
-.shoutout-card.border-fire_edge::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  border-radius: inherit;
-  background:
-    radial-gradient(circle at 12% 0%, rgba(255, 220, 70, 0.7), rgba(255, 70, 0, 0.35) 28%, transparent 55%),
-    radial-gradient(circle at 50% 0%, rgba(255, 190, 40, 0.75), rgba(255, 55, 0, 0.4) 32%, transparent 60%),
-    radial-gradient(circle at 88% 0%, rgba(255, 220, 70, 0.7), rgba(255, 70, 0, 0.35) 28%, transparent 55%),
-    radial-gradient(circle at 15% 100%, rgba(255, 180, 30, 0.75), rgba(255, 50, 0, 0.4) 30%, transparent 58%),
-    radial-gradient(circle at 85% 100%, rgba(255, 180, 30, 0.75), rgba(255, 50, 0, 0.4) 30%, transparent 58%);
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude;
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  padding: 12px;
+  border: 4px solid #ff6a1a;
+  box-shadow:
+    inset 0 0 18px rgba(255, 70, 0, 0.7),
+    0 0 18px rgba(255, 90, 15, 0.85),
+    0 0 36px rgba(255, 165, 25, 0.45);
 }
 
 .shoutout-card.border-wavy {
