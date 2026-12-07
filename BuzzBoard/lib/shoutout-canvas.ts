@@ -42,7 +42,7 @@ function wrapText(
   return lines
 }
 
-export function drawShoutoutCanvas(
+export function drawShoutoutFrame(
   canvas: HTMLCanvasElement,
   options: ShoutoutCanvasOptions
 ) {
@@ -122,3 +122,5 @@ export function drawShoutoutCanvas(
 
   ctx.restore()
 }
+
+export const drawShoutoutCanvas = drawShoutoutFrame
