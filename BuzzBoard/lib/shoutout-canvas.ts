@@ -1,159 +1,124 @@
-'use client'
-
-import type { CSSProperties } from 'react'
 import {
-  animationById,
-  backgroundCss,
+  backgroundColors,
   fontNameForId,
   getBorderColor,
   getBorderId,
-  pizazzBackgrounds,
-  type TierId,
+  textColorForBackground,
 } from '@/lib/buzzboard-config'
 
-export type ShoutoutCardProps = {
+export type ShoutoutCanvasOptions = {
   message: string
   senderName?: string | null
-  tier?: TierId
   background: string
-  textColor: string
+  textColor?: string
   font: string
   border: string
-  /** Optional secondary color for double-color marquee or accent borders */
-  secondaryBorderColor?: string
-  /** Optional contrast scrim overlay for high-detail Pizazz scenes */
-  contrastScrim?: boolean
-  effect: string
-  size?: 'preview' | 'display'
-  secondsLeft?: number
-  price?: string
-  className?: string
+  effect?: string
+  width?: number
+  height?: number
 }
 
-const animationDecorations: Record<string, number> = {
-  fireworks: 12,
-  confetti: 20,
-  'star-shower': 14,
-  flames: 12,
-  'disco-flash': 8,
-  spotlight: 4,
-  pulse: 4,
-  neon: 6,
-  shimmer: 8,
-}
+function wrapText(
+  ctx: CanvasRenderingContext2D,
+  text: string,
+  maxWidth: number
+): string[] {
+  const words = text.trim().split(/\s+/).filter(Boolean)
+  if (!words.length) return ['']
 
-const CUSTOM_BORDERS = new Set([
-  'hearts',
-  'martini-glasses',
-  'wavy',
-  'roses',
-  'sunflowers',
-  'birthday-cakes',
-  'fire-edge',
-])
-const PIZAZZ_BACKGROUND_IDS = new Set(pizazzBackgrounds.map((item) => item.id))
+  const lines: string[] = []
+  let currentLine = words[0]
 
-function resolveBackgroundImageUrl(background: string): string | null {
-  if (!background) return null
-  if (
-    background.startsWith('http://') ||
-    background.startsWith('https://') ||
-    background.startsWith('/')
-  ) {
-    return background
+  for (let i = 1; i < words.length; i++) {
+    const testLine = `${currentLine} ${words[i]}`
+    if (ctx.measureText(testLine).width <= maxWidth) {
+      currentLine = testLine
+    } else {
+      lines.push(currentLine)
+      currentLine = words[i]
+    }
   }
-  return null
+  lines.push(currentLine)
+  return lines
 }
 
-export function ShoutoutCard({
-  message,
-  senderName,
-  tier,
-  background,
-  textColor,
-  font,
-  border,
-  secondaryBorderColor,
-  contrastScrim = false,
-  effect,
-  size = 'display',
-  secondsLeft,
-  price,
-  className = '',
-}: ShoutoutCardProps) {
-  const selectedBorder = getBorderId(border) || 'none'
-  const primaryMarqueeColor = getBorderColor(border) || '#f59e0b'
-  const accentMarqueeColor = secondaryBorderColor || '#ec4899'
-  const selectedEffect = animationById[effect]?.id ?? animationById.static?.id ?? 'static'
-  const resolvedFontLabel = fontNameForId(font) || font
-  const fontCssVariable = `--font-${font.replaceAll(/[^a-zA-Z0-9-]/g, '-')}`
+export function drawShoutoutCanvas(
+  canvas: HTMLCanvasElement,
+  options: ShoutoutCanvasOptions
+) {
+  const width = options.width ?? 1200
+  const height = options.height ?? 675
+  canvas.width = width
+  canvas.height = height
 
-  const cardStyle = {
-    background: backgroundCss(background),
-    color: textColor,
-    fontFamily: `var(${fontCssVariable}, "${resolvedFontLabel}"), ui-sans-serif, system-ui, sans-serif`,
-    '--marquee-color': primaryMarqueeColor,
-    '--marquee-color-secondary': accentMarqueeColor,
-  } as CSSProperties
+  const ctx = canvas.getContext('2d')
+  if (!ctx) return
 
-  const particleCount = animationDecorations[selectedEffect] ?? 0
-  const trimmedSender = senderName?.trim()
-  const isPizazzBackground = PIZAZZ_BACKGROUND_IDS.has(background) || background.startsWith('pizazz')
-  const showScrim = contrastScrim || tier === 'pizazz' || isPizazzBackground
-  const backgroundImageUrl = resolveBackgroundImageUrl(background)
-  const borderClass = CUSTOM_BORDERS.has(selectedBorder)
-    ? `shoutout-custom-border border-${selectedBorder}`
-    : `border-${selectedBorder}`
+  const [startColor, endColor] = backgroundColors(options.background)
+  const gradient = ctx.createLinearGradient(0, 0, width, height)
+  gradient.addColorStop(0, startColor)
+  gradient.addColorStop(1, endColor)
+  ctx.fillStyle = gradient
+  ctx.fillRect(0, 0, width, height)
 
-  return (
-    <article
-      className={`shoutout-card shoutout-card-${size} effect-${selectedEffect} ${borderClass} ${className}`.trim()}
-      style={cardStyle}
-    >
-      {backgroundImageUrl && (
-        <img
-          src={backgroundImageUrl}
-          alt=""
-          aria-hidden="true"
-          className="shoutout-bg-image"
-        />
-      )}
+  const borderId = getBorderId(options.border)
+  const borderColor = getBorderColor(options.border)
+  if (borderId !== 'none') {
+    ctx.save()
+    ctx.lineWidth = 14
+    ctx.strokeStyle =
+      borderId === 'fire-edge'
+        ? '#ff6a1a'
+        : borderId === 'roses'
+          ? '#e11d48'
+          : borderId === 'sunflowers'
+            ? '#facc15'
+            : borderId === 'birthday-cakes'
+              ? '#f472b6'
+              : borderColor
+    ctx.strokeRect(24, 24, width - 48, height - 48)
+    ctx.restore()
+  }
 
-      <div className={`shoutout-scene scene-${background}`} aria-hidden="true" />
-      {showScrim && <div className="shoutout-scrim" aria-hidden="true" />}
+  const fontFamily = fontNameForId(options.font)
+  const resolvedTextColor =
+    options.textColor || textColorForBackground(options.background)
 
-      {particleCount > 0 && (
-        <div className="shoutout-particles" aria-hidden="true">
-          {Array.from({ length: particleCount }, (_, index) => (
-            <span
-              key={`${selectedEffect}-${index}`}
-              className={`card-particle particle-${index % 6}`}
-            />
-          ))}
-        </div>
-      )}
+  ctx.save()
+  ctx.fillStyle = resolvedTextColor
+  ctx.textAlign = 'center'
+  ctx.textBaseline = 'middle'
 
-      <div className="shoutout-content">
-        <p className="shoutout-message">{message}</p>
+  let fontSize = 68
+  const maxWidth = width - 180
+  let lines: string[] = []
 
-        {trimmedSender && (
-          <span className="shoutout-sender">FROM {trimmedSender}</span>
-        )}
-      </div>
+  while (fontSize >= 28) {
+    ctx.font = `800 ${fontSize}px "${fontFamily}", Arial, sans-serif`
+    lines = wrapText(ctx, options.message, maxWidth)
+    if (lines.length * fontSize * 1.2 <= height - 220) break
+    fontSize -= 4
+  }
 
-      {tier && (
-        <span className="shoutout-tier">
-          {tier.toUpperCase()}
-          {price ? ` · ${price}` : ''}
-        </span>
-      )}
+  const lineHeight = fontSize * 1.18
+  const totalTextHeight = lines.length * lineHeight
+  const startY =
+    height / 2 - totalTextHeight / 2 + lineHeight / 2 - (options.senderName ? 18 : 0)
 
-      {typeof secondsLeft === 'number' && (
-        <span className="shoutout-countdown">
-          <strong>{secondsLeft}</strong>
-          <small>SEC</small>
-        </span>
-      )}
-    </article>
-  )
+  lines.forEach((line, index) => {
+    ctx.fillText(line, width / 2, startY + index * lineHeight)
+  })
+
+  const sender = options.senderName?.trim()
+  if (sender) {
+    ctx.font = `700 22px monospace`
+    ctx.globalAlpha = 0.85
+    ctx.fillText(
+      `FROM ${sender.toUpperCase()}`,
+      width / 2,
+      startY + lines.length * lineHeight + 28
+    )
+  }
+
+  ctx.restore()
 }
