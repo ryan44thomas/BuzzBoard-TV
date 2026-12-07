@@ -41,6 +41,16 @@ const animationDecorations: Record<string, number> = {
   shimmer: 8,
 }
 
+const CUSTOM_SVG_BORDERS = new Set(['hearts', 'martini', 'wavy'])
+
+function resolveBackgroundImageUrl(background: string): string | null {
+  if (!background) return null
+  if (background.startsWith('http://') || background.startsWith('https://') || background.startsWith('/')) {
+    return background
+  }
+  return null
+}
+
 export function ShoutoutCard({
   message,
   senderName,
@@ -74,13 +84,31 @@ export function ShoutoutCard({
 
   const particleCount = animationDecorations[selectedEffect] ?? 0
   const trimmedSender = senderName?.trim()
-  const showScrim = contrastScrim || background.startsWith('pizazz')
+  const isPizazz = tier === 'pizazz' || background.startsWith('pizazz')
+  const showScrim = contrastScrim || isPizazz
+  const backgroundImageUrl = resolveBackgroundImageUrl(background)
+  const customBorderClass = CUSTOM_SVG_BORDERS.has(selectedBorder)
+    ? `shoutout-custom-border border-${selectedBorder}`
+    : `border-${selectedBorder}`
+  const animationClass =
+    selectedEffect !== 'static'
+      ? `effect-${selectedEffect} shoutout-animate-float`
+      : `effect-${selectedEffect}`
 
   return (
     <article
-      className={`shoutout-card shoutout-card-${size} border-${selectedBorder} effect-${selectedEffect} ${className}`.trim()}
+      className={`shoutout-card shoutout-card-${size} relative flex items-center justify-center overflow-hidden ${customBorderClass} ${animationClass} ${className}`.trim()}
       style={cardStyle}
     >
+      {backgroundImageUrl && (
+        <img
+          src={backgroundImageUrl}
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover"
+        />
+      )}
+
       <div className={`shoutout-scene scene-${background}`} aria-hidden="true" />
       {showScrim && <div className="shoutout-scrim" aria-hidden="true" />}
 
@@ -93,11 +121,13 @@ export function ShoutoutCard({
           />
         ))}
 
-      <p className="shoutout-message">{message}</p>
+      <div className="relative z-20 flex flex-col items-center justify-center text-center">
+        <p className="shoutout-message">{message}</p>
 
-      {trimmedSender && (
-        <span className="shoutout-sender">FROM {trimmedSender}</span>
-      )}
+        {trimmedSender && (
+          <span className="shoutout-sender">FROM {trimmedSender}</span>
+        )}
+      </div>
 
       {tier && (
         <span className="shoutout-tier">
