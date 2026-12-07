@@ -42,7 +42,15 @@ const animationDecorations: Record<string, number> = {
   shimmer: 8,
 }
 
-const CUSTOM_SVG_BORDERS = new Set(['hearts', 'martini-glasses', 'wavy'])
+const CUSTOM_BORDERS = new Set([
+  'hearts',
+  'martini-glasses',
+  'wavy',
+  'roses',
+  'sunflowers',
+  'birthday-cakes',
+  'fire-edge',
+])
 const PIZAZZ_BACKGROUND_IDS = new Set(pizazzBackgrounds.map((item) => item.id))
 
 function resolveBackgroundImageUrl(background: string): string | null {
@@ -93,17 +101,13 @@ export function ShoutoutCard({
   const isPizazzBackground = PIZAZZ_BACKGROUND_IDS.has(background) || background.startsWith('pizazz')
   const showScrim = contrastScrim || tier === 'pizazz' || isPizazzBackground
   const backgroundImageUrl = resolveBackgroundImageUrl(background)
-  const borderClass = CUSTOM_SVG_BORDERS.has(selectedBorder)
+  const borderClass = CUSTOM_BORDERS.has(selectedBorder)
     ? `shoutout-custom-border border-${selectedBorder}`
     : `border-${selectedBorder}`
-  const animationClass =
-    selectedEffect !== 'static'
-      ? `effect-${selectedEffect} shoutout-animate-float`
-      : `effect-${selectedEffect}`
 
   return (
     <article
-      className={`shoutout-card shoutout-card-${size} relative flex items-center justify-center overflow-hidden ${borderClass} ${animationClass} ${className}`.trim()}
+      className={`shoutout-card shoutout-card-${size} effect-${selectedEffect} ${borderClass} ${className}`.trim()}
       style={cardStyle}
     >
       {backgroundImageUrl && (
@@ -111,23 +115,25 @@ export function ShoutoutCard({
           src={backgroundImageUrl}
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover"
+          className="shoutout-bg-image"
         />
       )}
 
       <div className={`shoutout-scene scene-${background}`} aria-hidden="true" />
       {showScrim && <div className="shoutout-scrim" aria-hidden="true" />}
 
-      {particleCount > 0 &&
-        Array.from({ length: particleCount }, (_, index) => (
-          <span
-            key={`${selectedEffect}-${index}`}
-            className={`card-particle particle-${index % 6}`}
-            aria-hidden="true"
-          />
-        ))}
+      {particleCount > 0 && (
+        <div className="shoutout-particles" aria-hidden="true">
+          {Array.from({ length: particleCount }, (_, index) => (
+            <span
+              key={`${selectedEffect}-${index}`}
+              className={`card-particle particle-${index % 6}`}
+            />
+          ))}
+        </div>
+      )}
 
-      <div className="relative z-20 flex flex-col items-center justify-center text-center">
+      <div className="shoutout-content">
         <p className="shoutout-message">{message}</p>
 
         {trimmedSender && (
