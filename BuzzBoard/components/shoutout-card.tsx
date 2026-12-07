@@ -7,6 +7,7 @@ import {
   fontNameForId,
   getBorderColor,
   getBorderId,
+  pizazzBackgrounds,
   type TierId,
 } from '@/lib/buzzboard-config'
 
@@ -41,11 +42,16 @@ const animationDecorations: Record<string, number> = {
   shimmer: 8,
 }
 
-const CUSTOM_SVG_BORDERS = new Set(['hearts', 'martini', 'wavy'])
+const CUSTOM_SVG_BORDERS = new Set(['hearts', 'martini-glasses', 'wavy'])
+const PIZAZZ_BACKGROUND_IDS = new Set(pizazzBackgrounds.map((item) => item.id))
 
 function resolveBackgroundImageUrl(background: string): string | null {
   if (!background) return null
-  if (background.startsWith('http://') || background.startsWith('https://') || background.startsWith('/')) {
+  if (
+    background.startsWith('http://') ||
+    background.startsWith('https://') ||
+    background.startsWith('/')
+  ) {
     return background
   }
   return null
@@ -84,10 +90,10 @@ export function ShoutoutCard({
 
   const particleCount = animationDecorations[selectedEffect] ?? 0
   const trimmedSender = senderName?.trim()
-  const isPizazz = tier === 'pizazz' || background.startsWith('pizazz')
-  const showScrim = contrastScrim || isPizazz
+  const isPizazzBackground = PIZAZZ_BACKGROUND_IDS.has(background) || background.startsWith('pizazz')
+  const showScrim = contrastScrim || tier === 'pizazz' || isPizazzBackground
   const backgroundImageUrl = resolveBackgroundImageUrl(background)
-  const customBorderClass = CUSTOM_SVG_BORDERS.has(selectedBorder)
+  const borderClass = CUSTOM_SVG_BORDERS.has(selectedBorder)
     ? `shoutout-custom-border border-${selectedBorder}`
     : `border-${selectedBorder}`
   const animationClass =
@@ -97,7 +103,7 @@ export function ShoutoutCard({
 
   return (
     <article
-      className={`shoutout-card shoutout-card-${size} relative flex items-center justify-center overflow-hidden ${customBorderClass} ${animationClass} ${className}`.trim()}
+      className={`shoutout-card shoutout-card-${size} relative flex items-center justify-center overflow-hidden ${borderClass} ${animationClass} ${className}`.trim()}
       style={cardStyle}
     >
       {backgroundImageUrl && (
