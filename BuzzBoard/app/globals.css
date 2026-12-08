@@ -163,13 +163,14 @@
 /* Cow print: clear scrim and highlight message lines */
 [data-background="cow-print"] .shoutout-scrim,
 .shoutout-card[data-background="cow-print"] .shoutout-scrim {
-  background: transparent;
+  background: transparent !important;
+  opacity: 0 !important;
 }
 
 [data-background="cow-print"] .shoutout-message,
 .shoutout-card[data-background="cow-print"] .shoutout-message {
-  display: inline;
-  background: rgba(15, 15, 15, 0.78);
+  display: inline !important;
+  background: #111111 !important;  
   color: #ffffff;
   padding: 0.12em 0.35em;
   border-radius: 6px;
