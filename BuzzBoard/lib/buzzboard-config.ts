@@ -45,19 +45,18 @@ export const gradientBackgrounds: StudioOption[] = [
 ]
 
 export const pizazzBackgrounds: StudioOption[] = [
-  { id: 'wedding', label: 'Wedding', tier: 'pizazz', background: 'radial-gradient(ellipse at 18% 14%, rgba(255,239,204,.52), transparent 38%), linear-gradient(135deg, #6E355E, #D38EAC 54%, #7E547E)' },
-  { id: 'city', label: 'City', tier: 'pizazz', background: 'radial-gradient(ellipse at 75% 15%, rgba(255,205,116,.4), transparent 24%), linear-gradient(145deg, #10253B, #326079 54%, #142232)' },
-  { id: 'bday-presents', label: 'Bday (Presents)', tier: 'pizazz', background: 'radial-gradient(ellipse at 24% 20%, rgba(255,211,107,.44), transparent 26%), linear-gradient(135deg, #7A2E71, #D14A78 52%, #542E79)' },
-  { id: 'beach', label: 'Beach', tier: 'pizazz', background: 'radial-gradient(ellipse at 80% 18%, rgba(255,232,163,.5), transparent 28%), linear-gradient(145deg, #147E91, #3BB5B3 52%, #216C8A)' },
+  { id: 'cheetah-print', label: 'Cheetah Print', tier: 'pizazz', background: 'radial-gradient(ellipse at 65% 24%, rgba(216,229,233,.34), transparent 33%), linear-gradient(135deg, #203C4B, #607F87 53%, #263E56)' },
+  { id: 'cow-print', label: 'Cow Print', tier: 'pizazz', background: 'radial-gradient(ellipse at 75% 20%, rgba(0,240,255,.35), transparent 32%), linear-gradient(135deg, #120B2E, #6B175E 55%, #162447)' },
+  { id: 'pink-zebra', label: 'Pink Zebra', tier: 'pizazz', background: 'radial-gradient(ellipse at 75% 15%, rgba(255,205,116,.4), transparent 24%), linear-gradient(145deg, #10253B, #326079 54%, #142232)' },
+  { id: 'champagne-night', label: 'Champagne Night', tier: 'pizazz', background: 'radial-gradient(ellipse at 50% 12%, rgba(255,229,154,.45), transparent 35%), linear-gradient(135deg, #1A1226, #5E3B2C 55%, #24152E)' },
+  { id: 'birthday', label: 'Birthday', tier: 'pizazz', background: 'radial-gradient(ellipse at 24% 20%, rgba(255,211,107,.44), transparent 26%), linear-gradient(135deg, #7A2E71, #D14A78 52%, #542E79)' },
+  { id: 'anniversary', label: 'Anniversary', tier: 'pizazz', background: 'radial-gradient(ellipse at 18% 14%, rgba(255,239,204,.52), transparent 38%), linear-gradient(135deg, #6E355E, #D38EAC 54%, #7E547E)' },
+  { id: 'neon-sunset', label: 'Neon Sunset', tier: 'pizazz', background: 'radial-gradient(ellipse at 50% 42%, rgba(253,224,71,.55), transparent 34%), linear-gradient(180deg, #1e1b4b 0%, #701a75 48%, #db2777 72%, #0f172a 100%)' },
   { id: 'vip', label: 'VIP', tier: 'pizazz', background: 'radial-gradient(ellipse at 50% 0%, rgba(255,217,125,.48), transparent 38%), linear-gradient(135deg, #211527, #75501F 55%, #382121)' },
+  { id: 'rainbow', label: 'Rainbow', tier: 'pizazz', background: 'linear-gradient(90deg, #e40303 0%, #ff8c00 20%, #ffed00 40%, #008026 60%, #24408e 80%, #732982 100%)' },
   { id: 'stadium', label: 'Stadium', tier: 'pizazz', background: 'radial-gradient(ellipse at 50% 8%, rgba(255,255,255,.34), transparent 32%), linear-gradient(145deg, #0B203D, #145B75 55%, #122D43)' },
   { id: 'space', label: 'Space', tier: 'pizazz', background: 'radial-gradient(ellipse at 25% 12%, rgba(121,107,236,.5), transparent 31%), linear-gradient(145deg, #10152D, #3A2868 54%, #141A36)' },
-  { id: 'smoke', label: 'Smoke', tier: 'pizazz', background: 'radial-gradient(ellipse at 72% 35%, rgba(218,221,235,.3), transparent 38%), linear-gradient(135deg, #202633, #626A79 55%, #252A34)' },
   { id: 'comic-book', label: 'Comic Book', tier: 'pizazz', background: 'radial-gradient(ellipse at 30% 22%, rgba(255,219,66,.48), transparent 30%), linear-gradient(135deg, #14326A, #C33D4C 55%, #39215F)' },
-  { id: 'marble', label: 'Marble', tier: 'pizazz', background: 'radial-gradient(ellipse at 65% 24%, rgba(216,229,233,.34), transparent 33%), linear-gradient(135deg, #203C4B, #607F87 53%, #263E56)' },
-  { id: 'champagne-night', label: 'Champagne Night', tier: 'pizazz', background: 'radial-gradient(ellipse at 50% 12%, rgba(255,229,154,.45), transparent 35%), linear-gradient(135deg, #1A1226, #5E3B2C 55%, #24152E)' },
-  { id: 'neon-arcade', label: 'Neon Arcade', tier: 'pizazz', background: 'radial-gradient(ellipse at 75% 20%, rgba(0,240,255,.35), transparent 32%), linear-gradient(135deg, #120B2E, #6B175E 55%, #162447)' },
-  { id: 'golden-hour', label: 'Golden Hour', tier: 'pizazz', background: 'radial-gradient(ellipse at 22% 18%, rgba(255,220,120,.52), transparent 34%), linear-gradient(135deg, #3A1C4A, #C85A32 55%, #5C2751)' },
 ]
 
 export const backgrounds = [...solidBackgrounds, ...gradientBackgrounds, ...pizazzBackgrounds]
