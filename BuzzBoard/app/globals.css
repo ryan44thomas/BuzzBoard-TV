@@ -39,60 +39,92 @@
 }
 
 @layer base {
-  * { @apply border-border; }
-  body { @apply bg-background text-foreground font-sans antialiased; }
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  ::selection {
+    background: var(--primary);
+    color: #070B19;
+  }
 }
 
-/* Base Layouts & Components */
-.mobile-shell { max-width: 480px; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; padding: 1rem; }
-.studio-shell { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 350px 1fr; gap: 2rem; padding: 2rem; }
-.tv-shell { width: 100vw; height: 100vh; overflow: hidden; position: relative; background: var(--background); }
+/* ==========================================================================
+   Structural Shells & Layout Grids
+   ========================================================================== */
 
-/* Unified Shoutout Card Architecture */
+.mobile-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.studio-shell {
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  max-width: 1400px;
+  min-height: 100vh;
+  margin: 0 auto;
+  gap: 2rem;
+  padding: 2rem;
+}
+
+.tv-shell {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--background);
+}
+
+/* ==========================================================================
+   Unified Shoutout Card Architecture & Scaled Typographic Layouts
+   ========================================================================== */
+
 .shoutout-card {
   position: relative;
-  width: 100%;
-  border-radius: 1rem;
-  overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  width: 100%;
+  border-radius: 1rem;
+  overflow: hidden;
   text-align: center;
   isolation: isolate;
   background: rgba(15, 23, 42, 0.6);
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-/* Preview Card Specifics */
 .shoutout-card-preview {
-  aspect-direction: landscape;
   min-height: 140px;
   max-height: 180px;
   padding: 1rem;
 }
 
-/* Live Display Card Specifics */
 .shoutout-card-display {
   min-height: 400px;
   padding: 3rem;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
 }
 
-/* Scene Background Layer */
 .shoutout-scene {
   position: absolute;
   inset: 0;
   z-index: 0;
   width: 100%;
   height: 100%;
+  pointer-events: none;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  pointer-events: none;
 }
 
-/* Scrim Layer for Readability */
 .shoutout-scrim {
   position: absolute;
   inset: 0;
@@ -101,7 +133,6 @@
   pointer-events: none;
 }
 
-/* Typography & Content Wrapper */
 .shoutout-content {
   position: relative;
   z-index: 2;
@@ -139,7 +170,6 @@
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
 }
 
-/* Dark Backing Container for High-Contrast Prints */
 .shoutout-content.has-cow-backing {
   background: rgba(7, 11, 25, 0.85);
   padding: 1.5rem 2.5rem;
@@ -149,21 +179,60 @@
 }
 
 /* ==========================================================================
-   Photo-Backed Pizazz Scenes (Replaces Gradients)
+   Custom SVG Scenes (Beach, Wedding, Stadium, Golden Hour, Smoke, etc.)
    ========================================================================== */
-.scene-beach { background-image: url('/images/scenes/beach.jpg'); }
-.scene-wedding { background-image: url('/images/scenes/wedding.jpg'); }
-.scene-city { background-image: url('/images/scenes/city.jpg'); }
-.scene-birthday, .scene-bday-presents { background-image: url('/images/scenes/birthday.jpg'); }
-.scene-vip { background-image: url('/images/scenes/vip.jpg'); }
-.scene-stadium { background-image: url('/images/scenes/stadium.jpg'); }
-.scene-space { background-image: url('/images/scenes/space.jpg'); }
-.scene-smoke { background-image: url('/images/scenes/smoke.jpg'); }
-.scene-comic-book { background-image: url('/images/scenes/comic-book.jpg'); }
-.scene-golden-hour { background-image: url('/images/scenes/golden-hour.jpg'); }
-.scene-champagne-night { background-image: url('/images/scenes/champagne-night.jpg'); }
 
-/* Cheetah Print (Preserved) */
+/* Beach: Palm tree + beach chair + ocean/sand */
+.scene-beach {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450' preserveAspectRatio='xMidYMid slice'><defs><linearGradient id='sky' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='%230284c7'/><stop offset='60%' stop-color='%2338bdf8'/><stop offset='100%' stop-color='%23bae6fd'/></linearGradient><linearGradient id='sea' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='%230d9488'/><stop offset='100%' stop-color='%232dd4bf'/></linearGradient></defs><rect width='800' height='275' fill='url(%23sky)'/><circle cx='665' cy='82' r='36' fill='%23fef08a' opacity='0.92'/><rect y='250' width='800' height='95' fill='url(%23sea)'/><path d='M0 330 Q 240 310 480 332 T 800 324 L 800 450 L 0 450 Z' fill='%23fde68a'/><path d='M135 375 Q 148 265 124 175' stroke='%2378350f' stroke-width='13' fill='none' stroke-linecap='round'/><g fill='%2315803d'><path d='M124 178 Q 78 162 62 192 Q 96 185 124 178 Z'/><path d='M124 178 Q 84 132 56 145 Q 90 154 124 178 Z'/><path d='M124 178 Q 132 125 108 108 Q 118 142 124 178 Z'/><path d='M124 178 Q 170 134 198 148 Q 162 156 124 178 Z'/><path d='M124 178 Q 174 168 194 198 Q 160 184 124 178 Z'/></g><g transform='translate(585,332)'><polygon points='-34,26 24,-14 32,-8 -26,32' fill='%23f97316'/><line x1='-22' y1='20' x2='-34' y2='44' stroke='%23e2e8f0' stroke-width='4'/><line x1='16' y1='-6' x2='24' y2='44' stroke='%23e2e8f0' stroke-width='4'/><line x1='-28' y1='44' x2='30' y2='44' stroke='%23cbd5e1' stroke-width='4'/></g></svg>");
+}
+
+/* Wedding: Two interlocking rings + hearts */
+.scene-wedding {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450' preserveAspectRatio='xMidYMid slice'><defs><linearGradient id='wg' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%233b0764'/><stop offset='50%' stop-color='%23831843'/><stop offset='100%' stop-color='%23be185d'/></linearGradient></defs><rect width='800' height='450' fill='url(%23wg)'/><circle cx='365' cy='225' r='72' fill='none' stroke='%23facc15' stroke-width='11' opacity='0.88'/><circle cx='435' cy='225' r='72' fill='none' stroke='%23fde68a' stroke-width='11' opacity='0.88'/><path d='M165 130 C165 112, 192 112, 192 130 C192 146, 165 160, 165 160 C165 160, 138 146, 138 130 C138 112, 165 112, 165 130 Z' fill='%23fbcfe8' opacity='0.75'/><path d='M635 120 C635 104, 658 104, 658 120 C658 134, 635 146, 635 146 C635 146, 612 134, 612 120 C612 104, 635 104, 635 120 Z' fill='%23fbcfe8' opacity='0.75'/></svg>");
+}
+
+/* City Skyline + Moon + Lit Windows */
+.scene-city {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450' preserveAspectRatio='xMidYMid slice'><defs><linearGradient id='ng' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='%23090d16'/><stop offset='65%' stop-color='%231e1b4b'/><stop offset='100%' stop-color='%23312e81'/></linearGradient></defs><rect width='800' height='450' fill='url(%23ng)'/><circle cx='680' cy='80' r='32' fill='%23fef9c3' opacity='0.85'/><g fill='%230f172a'><rect x='20' y='190' width='85' height='260'/><rect x='115' y='130' width='95' height='320'/><rect x='220' y='210' width='75' height='240'/><rect x='305' y='95' width='110' height='355'/><rect x='425' y='165' width='90' height='285'/><rect x='525' y='120' width='105' height='330'/><rect x='640' y='185' width='140' height='265'/></g><g fill='%23fde047' opacity='0.75'><rect x='135' y='155' width='12' height='16'/><rect x='165' y='155' width='12' height='16'/><rect x='330' y='125' width='14' height='18'/><rect x='365' y='125' width='14' height='18'/><rect x='550' y='150' width='14' height='16'/><rect x='585' y='185' width='14' height='16'/></g></svg>");
+}
+
+/* Birthday (strictly "birthday" scene class) */
+.scene-birthday {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450' preserveAspectRatio='xMidYMid slice'><defs><radialGradient id='bg' cx='50%' cy='45%' r='75%'><stop offset='0%' stop-color='%237e22ce'/><stop offset='100%' stop-color='%232e1065'/></radialGradient></defs><rect width='800' height='450' fill='url(%23bg)'/><g transform='translate(245,275)'><rect width='88' height='82' rx='8' fill='%23ec4899'/><rect x='37' width='14' height='82' fill='%23fde047'/><rect y='34' width='88' height='14' fill='%23fde047'/></g><g transform='translate(355,260)'><rect width='96' height='96' rx='8' fill='%2306b6d4'/><rect x='41' width='14' height='96' fill='%23f43f5e'/><rect y='41' width='96' height='14' fill='%23f43f5e'/></g><g transform='translate(472,278)'><rect width='84' height='78' rx='8' fill='%23f59e0b'/><rect x='35' width='14' height='78' fill='%23ffffff'/><rect y='32' width='84' height='14' fill='%23ffffff'/></g></svg>");
+}
+
+/* VIP: Velvet ropes + stanchions + spotlights */
+.scene-vip {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450' preserveAspectRatio='xMidYMid slice'><defs><radialGradient id='vg' cx='50%' cy='20%' r='80%'><stop offset='0%' stop-color='%2378350f'/><stop offset='65%' stop-color='%231c1917'/><stop offset='100%' stop-color='%2309090b'/></radialGradient></defs><rect width='800' height='450' fill='url(%23vg)'/><polygon points='140,0 260,0 410,450 40,450' fill='%23fde68a' opacity='0.1'/><polygon points='540,0 660,0 760,450 390,450' fill='%23fde68a' opacity='0.1'/><path d='M125 352 Q 195 385 265 352' fill='none' stroke='%23eab308' stroke-width='8' stroke-linecap='round'/><path d='M535 352 Q 605 385 675 352' fill='none' stroke='%23eab308' stroke-width='8' stroke-linecap='round'/><rect x='117' y='336' width='16' height='95' rx='3' fill='%23111827' stroke='%236b7280' stroke-width='2'/><circle cx='125' cy='331' r='10' fill='%23facc15'/><rect x='257' y='336' width='16' height='95' rx='3' fill='%23111827' stroke='%236b7280' stroke-width='2'/><circle cx='265' cy='331' r='10' fill='%23facc15'/><rect x='527' y='336' width='16' height='95' rx='3' fill='%23111827' stroke='%236b7280' stroke-width='2'/><circle cx='535' cy='331' r='10' fill='%23facc15'/><rect x='667' y='336' width='16' height='95' rx='3' fill='%23111827' stroke='%236b7280' stroke-width='2'/><circle cx='675' cy='331' r='10' fill='%23facc15'/></svg>");
+}
+
+/* Stadium / Sports: Bat, football, soccer ball, crossed hockey sticks, basketball */
+.scene-stadium {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450' preserveAspectRatio='xMidYMid slice'><defs><linearGradient id='stbg' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='%230f172a'/><stop offset='100%' stop-color='%231e293b'/></linearGradient></defs><rect width='800' height='450' fill='url(%23stbg)'/><g transform='translate(130,305) rotate(-38)'><rect x='-4' y='-64' width='8' height='74' rx='3' fill='%23b45309'/><path d='M-4 10 L-4 54 A 8 8 0 0 0 4 54 L 4 10 Z' fill='%23d97706'/></g><g transform='translate(260,312) rotate(-10)'><ellipse cx='0' cy='0' rx='38' ry='22' fill='%2392400e' stroke='%23fef3c7' stroke-width='2.5'/><line x1='0' y1='-22' x2='0' y2='22' stroke='%23ffffff' stroke-width='2.5'/></g><g transform='translate(395,308)'><circle cx='0' cy='0' r='20' fill='%23ffffff' stroke='%231c1917' stroke-width='3'/><path d='M-20 0 L 20 0 M0 -20 L 0 20' stroke='%231c1917' stroke-width='3'/></g><g transform='translate(530,310)'><line x1='-32' y1='-36' x2='32' y2='36' stroke='%23f8fafc' stroke-width='7'/><line x1='32' y1='-36' x2='-32' y2='36' stroke='%23cbd5e1' stroke-width='7'/></g><g transform='translate(665,310)'><circle cx='0' cy='0' r='29' fill='%23ea580c' stroke='%231c1917' stroke-width='2.5'/><path d='M-29 0 Q 0 -14 29 0 M-29 0 Q 0 14 29 0 M0 -29 L 0 29' fill='none' stroke='%231c1917' stroke-width='2'/></g></svg>");
+}
+
+/* Space */
+.scene-space {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450' preserveAspectRatio='xMidYMid slice'><defs><radialGradient id='sg' cx='50%' cy='50%' r='75%'><stop offset='0%' stop-color='%23311042'/><stop offset='55%' stop-color='%230f172a'/><stop offset='100%' stop-color='%23020617'/></radialGradient></defs><rect width='800' height='450' fill='url(%23sg)'/><circle cx='210' cy='145' r='28' fill='%23fde68a'/><circle cx='590' cy='145' r='26' fill='%2360a5fa'/><circle cx='120' cy='70' r='2' fill='%23ffffff'/><circle cx='340' cy='90' r='1.5' fill='%23ffffff'/><circle cx='510' cy='60' r='2' fill='%23ffffff'/><circle cx='710' cy='210' r='2' fill='%23ffffff'/><circle cx='280' cy='340' r='1.5' fill='%23ffffff'/></svg>");
+}
+
+/* Wispy Smoke Background Scene */
+.scene-smoke {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450' preserveAspectRatio='xMidYMid slice'><defs><radialGradient id='sm1' cx='50%' cy='50%' r='50%'><stop offset='0%' stop-color='%23f1f5f9' stop-opacity='0.26'/><stop offset='55%' stop-color='%2394a3b8' stop-opacity='0.12'/><stop offset='100%' stop-color='%23090d16' stop-opacity='0'/></radialGradient></defs><rect width='800' height='450' fill='%23090d16'/><ellipse cx='210' cy='270' rx='190' ry='115' fill='url(%23sm1)'/><ellipse cx='585' cy='240' rx='210' ry='125' fill='url(%23sm1)'/><path d='M120 340 Q 180 230 250 180 T 330 70' fill='none' stroke='%23e2e8f0' stroke-width='4' stroke-linecap='round' opacity='0.22'/><path d='M490 360 Q 560 250 620 190 T 700 85' fill='none' stroke='%23cbd5e1' stroke-width='3.5' stroke-linecap='round' opacity='0.18'/></svg>");
+}
+
+/* Comic Book */
+.scene-comic-book {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450' preserveAspectRatio='xMidYMid slice'><defs><radialGradient id='cbg' cx='50%' cy='50%' r='70%'><stop offset='0%' stop-color='%23b91c1c'/><stop offset='100%' stop-color='%231e3a8a'/></radialGradient></defs><rect width='800' height='450' fill='url(%23cbg)'/></svg>");
+}
+
+/* Golden Hour: Sun halfway down horizon + seagulls in distance */
+.scene-golden-hour {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450' preserveAspectRatio='xMidYMid slice'><defs><linearGradient id='ghsky' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='%237c2d12' stop-opacity='0.7'/><stop offset='55%' stop-color='%23d97706' stop-opacity='0.6'/><stop offset='100%' stop-color='%23fbbf24' stop-opacity='0.5'/></linearGradient></defs><rect width='800' height='450' fill='url(%23ghsky)'/><circle cx='400' cy='295' r='68' fill='%23fef08a'/><line x1='0' y1='295' x2='800' y2='295' stroke='%239a3412' stroke-width='4' opacity='0.75'/><path d='M180 140 Q 195 128 210 140 Q 225 128 240 140' fill='none' stroke='%231c1917' stroke-width='3' stroke-linecap='round'/><path d='M255 112 Q 267 102 279 112 Q 291 102 303 112' fill='none' stroke='%231c1917' stroke-width='2.5' stroke-linecap='round'/><path d='M540 155 Q 554 143 568 155 Q 582 143 596 155' fill='none' stroke='%231c1917' stroke-width='3' stroke-linecap='round'/></svg>");
+}
+
+/* Cheetah Print */
 .scene-cheetah-print {
   background-image: radial-gradient(circle at 20% 30%, #4a2511 0%, transparent 15%),
                     radial-gradient(circle at 80% 60%, #4a2511 0%, transparent 18%),
@@ -172,32 +241,28 @@
   background-size: 60px 60px;
 }
 
-/* Upgraded Cow Print (Replaces Zebra Print) */
+/* Cow Print */
 .scene-cow-print {
   background-image: radial-gradient(circle at 30% 30%, #000000 0%, #000000 25%, transparent 26%),
-                    radial-gradient(circle at 70% 60%, #000000 0%, #000000 20%, transparent 21%),
-                    radial-gradient(circle at 40% 80%, #000000 0%, #000000 15%, transparent 16%);
+                    radial-gradient(circle at 70% 60%, #000000 0%, #000000 20%, transparent 21%);
   background-color: #FFFFFF;
   background-size: 100px 100px;
 }
 
 /* ==========================================================================
-   Previewable Animation Keyframes & Classes
+   Animated Effects (Licking Flames, Wispy Smoke, Confetti Particles)
    ========================================================================== */
 
-/* Zoom Slam */
 @keyframes anim-zoom-slam {
   0% { transform: scale(0.9); opacity: 0; }
   70% { transform: scale(1.05); opacity: 1; }
   100% { transform: scale(1); opacity: 1; }
 }
-
 .effect-zoom-slam .shoutout-content,
 .effect-zoom_slam .shoutout-content {
   animation: anim-zoom-slam 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
 }
 
-/* Heartbeat Bounce */
 @keyframes anim-heartbeat {
   0%, 100% { transform: scale(1); }
   14% { transform: scale(1.1); }
@@ -205,30 +270,25 @@
   42% { transform: scale(1.05); }
   70% { transform: scale(1); }
 }
-
 .effect-heartbeat-bounce .shoutout-content,
 .effect-heartbeat_bounce .shoutout-content {
   animation: anim-heartbeat 1.5s ease-in-out infinite;
 }
 
-/* Neon Pulse Glow */
 @keyframes anim-neon-pulse {
   0%, 100% { filter: drop-shadow(0 0 5px var(--primary)) brightness(1); }
   50% { filter: drop-shadow(0 0 20px var(--primary)) brightness(1.2); }
 }
-
 .effect-neon-pulse .shoutout-content,
 .effect-neon_pulse .shoutout-content {
   animation: anim-neon-pulse 1.5s ease-in-out infinite;
 }
 
-/* Ticker Slide */
 @keyframes anim-ticker-slide {
   0% { transform: translateX(-20px); }
   50% { transform: translateX(20px); }
   100% { transform: translateX(-20px); }
 }
-
 .effect-ticker-slide .shoutout-message,
 .effect-ticker_slide .shoutout-message {
   animation: anim-ticker-slide 4s ease-in-out infinite;
@@ -246,36 +306,58 @@
   font-size: 1.5rem;
   animation: anim-float-particles 3s ease-in-out infinite alternate;
 }
-
 @keyframes anim-float-particles {
   0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
   100% { transform: translateY(-20px) rotate(10deg); opacity: 0.3; }
 }
 
-/* Flames */
-.effect-flames::before {
-  content: "";
+/* Realistic Licking Flames */
+.effect-flames,
+.effect-fire {
+  position: relative;
+}
+.effect-flames::after,
+.effect-fire::after {
+  content: "🔥 🔥 🔥 🔥 🔥";
   position: absolute;
-  bottom: 0;
+  bottom: 4px;
   left: 0;
   right: 0;
-  height: 40px;
-  background: linear-gradient(0deg, #ff4500, #ff8c00, transparent);
-  z-index: 1;
+  text-align: center;
+  font-size: 2rem;
+  z-index: 3;
   pointer-events: none;
-  animation: anim-flame-flicker 0.5s infinite alternate;
+  animation: anim-licking-flames 0.4s ease-in-out infinite alternate;
+}
+@keyframes anim-licking-flames {
+  0% { transform: translateY(0) scaleY(1); opacity: 0.8; }
+  100% { transform: translateY(-15px) scaleY(1.3) rotate(2deg); opacity: 1; }
 }
 
-@keyframes anim-flame-flicker {
-  0% { opacity: 0.6; transform: scaleY(0.8); }
-  100% { opacity: 1; transform: scaleY(1.2); }
+/* Wispy Smoke */
+.effect-smoke::before {
+  content: "💨 🌫️ 🌬️";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  font-size: 3rem;
+  opacity: 0.4;
+  pointer-events: none;
+  animation: anim-wispy-smoke 4s ease-in-out infinite alternate;
+}
+@keyframes anim-wispy-smoke {
+  0% { transform: translate(0, 0) scale(1); opacity: 0.2; }
+  50% { transform: translate(-10px, -20px) scale(1.2); opacity: 0.5; }
+  100% { transform: translate(10px, -40px) scale(0.9); opacity: 0.1; }
 }
 
 /* ==========================================================================
-   Fully Functional Custom Perimeter Borders
+   Custom Perimeter Borders
    ========================================================================== */
 
-/* Base reset for custom borders */
 .shoutout-card[class*="border-"] {
   border: none !important;
 }
@@ -285,11 +367,8 @@
 .shoutout-card.border-vegas_bulbs {
   position: relative;
   border: 4px solid #F59E0B !important;
-  box-shadow: inset 0 0 20px rgba(245, 158, 11, 0.5),
-              0 0 15px rgba(245, 158, 11, 0.8),
-              0 0 30px rgba(255, 215, 0, 0.4);
+  box-shadow: inset 0 0 20px rgba(245, 158, 11, 0.5), 0 0 15px rgba(245, 158, 11, 0.8);
 }
-
 .shoutout-card.border-vegas-bulbs::after,
 .shoutout-card.border-vegas_bulbs::after {
   content: "🟡 🟡 🟡 🟡 🟡 🟡 🟡 🟡 🟡 🟡 🟡 🟡";
@@ -300,6 +379,7 @@
   text-align: center;
   font-size: 12px;
   letter-spacing: 5px;
+  pointer-events: none;
   z-index: 3;
 }
 
@@ -307,9 +387,7 @@
 .shoutout-card.border-fire-edge,
 .shoutout-card.border-fire_edge {
   border: 4px solid #EA580C !important;
-  box-shadow: inset 0 0 25px rgba(234, 88, 12, 0.6),
-              0 0 25px rgba(255, 69, 0, 0.9),
-              0 0 50px rgba(255, 140, 0, 0.5);
+  box-shadow: inset 0 0 25px rgba(234, 88, 12, 0.6), 0 0 25px rgba(255, 69, 0, 0.9);
 }
 
 /* Wavy Border */
@@ -323,22 +401,27 @@
   border: 4px solid #FF4D8D !important;
   position: relative;
 }
-
 .shoutout-card.border-roses::before,
 .shoutout-card.border-roses::after {
   content: "🌹";
   position: absolute;
   font-size: 1.5rem;
+  pointer-events: none;
   z-index: 3;
 }
-.shoutout-card.border-roses::before { top: 5px; left: 5px; }
-.shoutout-card.border-roses::after { bottom: 5px; right: 5px; }
+.shoutout-card.border-roses::before {
+  top: 5px;
+  left: 5px;
+}
+.shoutout-card.border-roses::after {
+  bottom: 5px;
+  right: 5px;
+}
 
 /* Heart Border */
 .shoutout-card.border-hearts {
   border: 4px solid #FF2A85 !important;
 }
-
 .shoutout-card.border-hearts::before {
   content: "❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️";
   position: absolute;
@@ -347,6 +430,7 @@
   right: 0;
   text-align: center;
   font-size: 14px;
+  pointer-events: none;
   z-index: 3;
 }
 
@@ -354,7 +438,6 @@
 .shoutout-card.border-martini-glasses {
   border: 4px solid #E2E8F0 !important;
 }
-
 .shoutout-card.border-martini-glasses::before {
   content: "🍸🍸🍸🍸🍸🍸🍸🍸🍸🍸🍸🍸";
   position: absolute;
@@ -363,6 +446,7 @@
   right: 0;
   text-align: center;
   font-size: 14px;
+  pointer-events: none;
   z-index: 3;
 }
 
@@ -370,7 +454,6 @@
 .shoutout-card.border-sunflowers {
   border: 4px solid #FACC15 !important;
 }
-
 .shoutout-card.border-sunflowers::before {
   content: "🌻🌻🌻🌻🌻🌻🌻🌻🌻🌻🌻🌻";
   position: absolute;
@@ -379,6 +462,7 @@
   right: 0;
   text-align: center;
   font-size: 14px;
+  pointer-events: none;
   z-index: 3;
 }
 
@@ -386,7 +470,6 @@
 .shoutout-card.border-birthday-cakes {
   border: 4px solid #F43F5E !important;
 }
-
 .shoutout-card.border-birthday-cakes::before {
   content: "🎂🎂🎂🎂🎂🎂🎂🎂🎂🎂🎂🎂";
   position: absolute;
@@ -395,10 +478,20 @@
   right: 0;
   text-align: center;
   font-size: 14px;
+  pointer-events: none;
   z-index: 3;
 }
 
 /* Standard Neon Borders Fallback */
-.border-neon-cyan-glow { border: 3px solid #00F0FF !important; box-shadow: 0 0 15px #00F0FF; }
-.border-hot-magenta-pulse { border: 3px solid #FF2A85 !important; box-shadow: 0 0 15px #FF2A85; }
-.border-championship-gold { border: 3px solid #FAD02C !important; box-shadow: 0 0 15px #FAD02C; }
+.border-neon-cyan-glow {
+  border: 3px solid #00F0FF !important;
+  box-shadow: 0 0 15px #00F0FF;
+}
+.border-hot-magenta-pulse {
+  border: 3px solid #FF2A85 !important;
+  box-shadow: 0 0 15px #FF2A85;
+}
+.border-championship-gold {
+  border: 3px solid #FAD02C !important;
+  box-shadow: 0 0 15px #FAD02C;
+}
