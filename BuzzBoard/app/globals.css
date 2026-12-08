@@ -160,12 +160,29 @@
   line-height: 1.06;
 }
 
-/* Cow print: remove scrim and highlight message lines */
-.scene-cow-print ~ .shoutout-scrim,
-.shoutout-card:has(.scene-cow-print) .shoutout-scrim {
-  display: none !important;
-  background: none !important;
-  opacity: 0 !important;
+/* Break up uniform spot grid without affecting text or scrim */
+.scene-cow-print {
+  position: relative;
+  overflow: hidden;
+}
+
+.scene-cow-print::before {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  background-image: inherit;
+  background-repeat: repeat;
+  background-size: 135% auto;
+  background-position: 28% 72%;
+  transform: rotate(14deg);
+  opacity: 0.4;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.scene-cow-print > * {
+  position: relative;
+  z-index: 1;
 }
 
 /* Tight dark backing right around the letters without a box */
