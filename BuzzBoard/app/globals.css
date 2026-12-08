@@ -160,23 +160,25 @@
   line-height: 1.06;
 }
 
-/* Cow print: clear scrim and highlight message lines */
-[data-background="cow-print"] .shoutout-scrim,
-.shoutout-card[data-background="cow-print"] .shoutout-scrim {
-  background: transparent !important;
+/* Cow print: remove scrim and highlight message lines */
+.scene-cow-print ~ .shoutout-scrim,
+.shoutout-card:has(.scene-cow-print) .shoutout-scrim {
+  display: none !important;
+  background: none !important;
   opacity: 0 !important;
 }
 
-[data-background="cow-print"] .shoutout-message,
-.shoutout-card[data-background="cow-print"] .shoutout-message {
-  display: inline !important;
-  background: #111111 !important;  
-  color: #ffffff;
-  padding: 0.12em 0.35em;
-  border-radius: 6px;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
+.shoutout-card:has(.scene-cow-print) .shoutout-message {
+  display: inline-block !important;
+  width: fit-content !important;
+  background: #111111 !important;
+  color: #ffffff !important;
+  padding: 0.14em 0.36em !important;
+  border-radius: 6px !important;
+  box-decoration-break: clone !important;
+  -webkit-box-decoration-break: clone !important;
 }
+
 .shoutout-sender {
   position: relative;
   z-index: 2;
