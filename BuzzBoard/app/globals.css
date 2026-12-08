@@ -333,3 +333,7 @@
 .border-hot-magenta-pulse, .border-hot_magenta_pulse, .border-neon-pink-double, .border-neon_pink_double { border: 4px double #FF2A85; box-shadow: 0 0 27px rgba(255,42,133,.6); }
 .border-synthwave-dual-glow, .border-synthwave_dual_glow, .border-electric-gradient-ring, .border-electric_gradient_ring, .border-wavy { border: 3px solid var(--marquee-color, #00F0FF); box-shadow: inset 0 0 20px color-mix(in srgb, var(--marquee-color-secondary, #FF2A85) 45%, transparent), 0 0 28px color-mix(in srgb, var(--marquee-color, #00F0FF) 55%, transparent); }
 .border-double-gold-marquee, .border-double_gold_marquee, .border-championship-gold, .border-championship_gold { border: 5px double #F4D06F; box-shadow: inset 0 0 18px rgba(244,208,111,.28), 0 0 22px rgba(244,208,111,.4); }
+.border-double-color-marquee { border: 4px double var(--marquee-color, #00F0FF); box-shadow: inset 0 0 18px color-mix(in srgb, var(--marquee-color-secondary, #FF2A85) 35%, transparent), 0 0 24px color-mix(in srgb, var(--marquee-color, #00F0FF) 55%, transparent); }
+.border-vegas-bulbs, .border-vegas_bulbs { border: 4px dotted var(--marquee-color, #F4D06F); box-shadow: 0 0 25px color-mix(in srgb, var(--marquee-color-secondary, #FF2A85) 45%, transparent); }
+.border-roses { border: 4px double #FF4D8D; box-shadow: inset 0 0 22px rgba(255,77,141,.3), 0 0 24px rgba(255,77,141,.45); }
+.border-retro-arcade-frame, .border-retro_arcade_frame { border: 5px ridge #00F0FF
