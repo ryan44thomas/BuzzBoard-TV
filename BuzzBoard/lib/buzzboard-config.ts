@@ -46,7 +46,7 @@ export const gradientBackgrounds: StudioOption[] = [
 
 export const pizazzBackgrounds: StudioOption[] = [
   { id: 'cheetah-print', label: 'Cheetah Print', tier: 'pizazz', background: 'radial-gradient(ellipse at 65% 24%, rgba(216,229,233,.34), transparent 33%), linear-gradient(135deg, #203C4B, #607F87 53%, #263E56)' },
-  { id: 'cow-print', label: 'Cow Print', tier: 'pizazz', background: 'radial-gradient(ellipse at 75% 20%, rgba(0,240,255,.35), transparent 32%), linear-gradient(135deg, #120B2E, #6B175E 55%, #162447)' },
+  { id: 'cow-print', label: 'Cow Print', tier: 'pizazz', background: 'radial-gradient(ellipse at center, rgba(10,14,28,.35) 0%, rgba(10,14,28,.12) 65%, transparent 100%), radial-gradient(28px 18px at 14% 24%, #141414 98%, transparent), radial-gradient(36px 22px at 42% 18%, #141414 98%, transparent), radial-gradient(24px 16px at 74% 26%, #141414 98%, transparent), radial-gradient(32px 20px at 26% 68%, #141414 98%, transparent), radial-gradient(38px 22px at 62% 72%, #141414 98%, transparent), radial-gradient(26px 18px at 88% 64%, #141414 98%, transparent), linear-gradient(#ffffff, #ffffff)' },
   { id: 'pink-zebra', label: 'Pink Zebra', tier: 'pizazz', background: 'radial-gradient(ellipse at 75% 15%, rgba(255,205,116,.4), transparent 24%), linear-gradient(145deg, #10253B, #326079 54%, #142232)' },
   { id: 'champagne-night', label: 'Champagne Night', tier: 'pizazz', background: 'radial-gradient(ellipse at 50% 12%, rgba(255,229,154,.45), transparent 35%), linear-gradient(135deg, #1A1226, #5E3B2C 55%, #24152E)' },
   { id: 'birthday', label: 'Birthday', tier: 'pizazz', background: 'radial-gradient(ellipse at 24% 20%, rgba(255,211,107,.44), transparent 26%), linear-gradient(135deg, #7A2E71, #D14A78 52%, #542E79)' },
