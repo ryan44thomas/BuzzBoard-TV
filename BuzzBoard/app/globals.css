@@ -159,7 +159,8 @@
 
 /* Custom lettering highlights for high-contrast animal prints */
 .shoutout-card.bg-cow-print .shoutout-message,
-.shoutout-card.bg-cheetah-print .shoutout-message {
+.shoutout-card.bg-cheetah-print .shoutout-message, 
+.shoutout-card.bg-birthday .shoutout-message {
   display: inline-block;
   width: fit-content;
   background: none;
@@ -175,7 +176,8 @@
 }
 
 .shoutout-card.bg-cow-print .shoutout-sender,
-.shoutout-card.bg-cheetah-print .shoutout-sender {
+.shoutout-card.bg-cheetah-print .shoutout-sender, 
+.shoutout-card.bg-birthday .shoutout-sender {
   text-shadow:
     0 0 6px #111111,
     -1px -1px 0 #111111,
