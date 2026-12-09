@@ -119,7 +119,6 @@ export function ShoutoutCard({
         />
       )}
 
-      <div className={`shoutout-scene scene-${background}`} aria-hidden="true" />
       {showScrim && <div className="shoutout-scrim" aria-hidden="true" />}
 
       {particleCount > 0 && (
