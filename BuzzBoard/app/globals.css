@@ -144,6 +144,7 @@
   background: radial-gradient(circle at center, rgba(7,11,25,.28), rgba(7,11,25,.62));
   pointer-events: none;
 }
+
 .shoutout-message {
   position: relative;
   z-index: 2;
@@ -155,45 +156,38 @@
   letter-spacing: -.03em;
   overflow-wrap: anywhere;
 }
-.shoutout-card-preview .shoutout-message {
-  font-size: clamp(19px, 5vw, 32px);
-  line-height: 1.06;
-}
 
-/* Break up uniform spot grid without affecting text or scrim */
-/* Hide dark overlay on cow print cards */
-.scene-cow-print ~ .shoutout-scrim,
-.shoutout-card:has(.scene-cow-print) .shoutout-scrim {
-  display: none !important;
-  background: none !important;
-  opacity: 0 !important;
-}
-
-.scene-cow-print {
-  position: relative;
-  overflow: hidden;
-}
-
-.scene-cow-print > * {
-  position: relative;
-  z-index: 1;
-}
-
-/* Tight dark backing right around the letters without a box */
-.shoutout-card:has(.scene-cow-print) .shoutout-message {
-  display: inline-block !important;
-  width: fit-content !important;
-  background: none !important;
-  padding: 0 !important;
-  border-radius: 0 !important;
-  color: #ffffff !important;
+/* Custom lettering highlights for high-contrast animal prints */
+.shoutout-card.bg-cow-print .shoutout-message,
+.shoutout-card.bg-cheetah-print .shoutout-message {
+  display: inline-block;
+  width: fit-content;
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  color: #ffffff;
   text-shadow:
     0 0 8px #111111,
     0 2px 6px #111111,
     -1px -1px 0 #111111,
     1px -1px 0 #111111,
     -1px 1px 0 #111111,
-    1px 1px 0 #111111 !important;
+    1px 1px 0 #111111;
+}
+
+.shoutout-card.bg-cow-print .shoutout-sender,
+.shoutout-card.bg-cheetah-print .shoutout-sender {
+  color: #ffffff;
+  text-shadow:
+    0 0 6px #111111,
+    -1px -1px 0 #111111,
+    1px -1px 0 #111111,
+    -1px 1px 0 #111111,
+    1px 1px 0 #111111;
+}
+.shoutout-card-preview .shoutout-message {
+  font-size: clamp(19px, 5vw, 32px);
+  line-height: 1.06;
 }
 
 .shoutout-sender {
