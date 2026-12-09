@@ -48,7 +48,7 @@ export const pizazzBackgrounds: StudioOption[] = [
   { id: 'cheetah-print', label: 'Cheetah Print', tier: 'pizazz', background: 'url("/backgrounds/cheetah-print.webp") 0 0 / 600px 600px repeat' },
   { id: 'hot-pink-zebra', label: 'Hot Pink Zebra', tier: 'pizazz', background: 'url("/backgrounds/hot-pink-zebra.webp") 0 0 / 600px 600px repeat' },
   { id: 'cow-print', label: 'Cow Print', tier: 'pizazz', background: 'url("/backgrounds/cow-print.webp") 0 0 / 320px 320px repeat' },
-  { id: 'birthday', label: 'Birthday', tier: 'pizazz', background: 'radial-gradient(ellipse at 24% 20%, rgba(255,211,107,.44), transparent 26%), linear-gradient(135deg, #7A2E71, #D14A78 52%, #542E79)' },
+  { id: 'birthday', label: 'Birthday', tier: 'pizazz', background: 'url("/backgrounds/birthday.webp") 0 0 / 320px 320px repeat' },
   { id: 'anniversary', label: 'Anniversary', tier: 'pizazz', background: 'radial-gradient(ellipse at 18% 14%, rgba(255,239,204,.52), transparent 38%), linear-gradient(135deg, #6E355E, #D38EAC 54%, #7E547E)' },
   { id: 'neon-sunset', label: 'Neon Sunset', tier: 'pizazz', background: 'radial-gradient(ellipse at 50% 42%, rgba(253,224,71,.55), transparent 34%), linear-gradient(180deg, #1e1b4b 0%, #701a75 48%, #db2777 72%, #0f172a 100%)' },
   { id: 'vip', label: 'VIP', tier: 'pizazz', background: 'radial-gradient(ellipse at 50% 0%, rgba(255,217,125,.48), transparent 38%), linear-gradient(135deg, #211527, #75501F 55%, #382121)' },
