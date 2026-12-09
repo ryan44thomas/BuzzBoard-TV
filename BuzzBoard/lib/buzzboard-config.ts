@@ -50,6 +50,7 @@ export const pizazzBackgrounds: StudioOption[] = [
   { id: 'cow-print', label: 'Cow Print', tier: 'pizazz', background: 'url("/backgrounds/cow-print.webp") 0 0 / 320px 320px repeat' },
   { id: 'birthday', label: 'Birthday', tier: 'pizazz', background: 'url("/backgrounds/birthday.webp") 0 0 / 320px 320px repeat' },
   { id: 'anniversary', label: 'Anniversary', tier: 'pizazz', background: 'url("/backgrounds/anniversary.webp") center / cover no-repeat' },
+  { id: 'party-lights', label: 'Party Lights', tier: 'pizazz', background: 'url("/backgrounds/party-lights.webp") center / cover no-repeat' },
   { id: 'neon-sunset', label: 'Neon Sunset', tier: 'pizazz', background: 'url("/backgrounds/neon-sunset.webp") center / cover no-repeat' },
   { id: 'vip', label: 'VIP', tier: 'pizazz', background: 'radial-gradient(ellipse at 50% 0%, rgba(255,217,125,.48), transparent 38%), linear-gradient(135deg, #211527, #75501F 55%, #382121)' },
   { id: 'rainbow', label: 'Rainbow', tier: 'pizazz', background: 'linear-gradient(90deg, #e40303 0%, #ff8c00 20%, #ffed00 40%, #008026 60%, #24408e 80%, #732982 100%)' },
