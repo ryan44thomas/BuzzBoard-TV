@@ -52,7 +52,7 @@ export const pizazzBackgrounds: StudioOption[] = [
   { id: 'anniversary', label: 'Anniversary', tier: 'pizazz', background: 'url("/backgrounds/anniversary.webp") center / cover no-repeat' },
   { id: 'party-lights', label: 'Party Lights', tier: 'pizazz', background: 'url("/backgrounds/party-lights.webp") center / cover no-repeat' },
   { id: 'neon-sunset', label: 'Neon Sunset', tier: 'pizazz', background: 'url("/backgrounds/neon-sunset.webp") center / cover no-repeat' },
-  { id: 'vip', label: 'VIP', tier: 'pizazz', background: 'radial-gradient(ellipse at 50% 0%, rgba(255,217,125,.48), transparent 38%), linear-gradient(135deg, #211527, #75501F 55%, #382121)' },
+  { id: 'vip', label: 'VIP', tier: 'pizazz', background: 'url("/backgrounds/vip.webp") center / cover no-repeat' },
   { id: 'rainbow', label: 'Rainbow', tier: 'pizazz', background: 'linear-gradient(90deg, #e40303 0%, #ff8c00 20%, #ffed00 40%, #008026 60%, #24408e 80%, #732982 100%)' },
   { id: 'stadium', label: 'Stadium', tier: 'pizazz', background: 'radial-gradient(ellipse at 50% 8%, rgba(255,255,255,.34), transparent 32%), linear-gradient(145deg, #0B203D, #145B75 55%, #122D43)' },
   { id: 'space', label: 'Space', tier: 'pizazz', background: 'radial-gradient(ellipse at 25% 12%, rgba(121,107,236,.5), transparent 31%), linear-gradient(145deg, #10152D, #3A2868 54%, #141A36)' },
