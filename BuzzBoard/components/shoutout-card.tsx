@@ -7,7 +7,6 @@ import {
   fontNameForId,
   getBorderColor,
   getBorderId,
-  pizazzBackgrounds,
   type TierId,
 } from '@/lib/buzzboard-config'
 
@@ -51,7 +50,6 @@ const CUSTOM_BORDERS = new Set([
   'birthday-cakes',
   'fire-edge',
 ])
-const PIZAZZ_BACKGROUND_IDS = new Set(pizazzBackgrounds.map((item) => item.id))
 
 function resolveBackgroundImageUrl(background: string): string | null {
   if (!background) return null
@@ -74,7 +72,6 @@ export function ShoutoutCard({
   font,
   border,
   secondaryBorderColor,
-  contrastScrim = false,
   effect,
   size = 'display',
   secondsLeft,
@@ -98,8 +95,6 @@ export function ShoutoutCard({
 
   const particleCount = animationDecorations[selectedEffect] ?? 0
   const trimmedSender = senderName?.trim()
-  const isPizazzBackground = PIZAZZ_BACKGROUND_IDS.has(background) || background.startsWith('pizazz')
-  const showScrim = contrastScrim || tier === 'pizazz' || isPizazzBackground
   const backgroundImageUrl = resolveBackgroundImageUrl(background)
   const borderClass = CUSTOM_BORDERS.has(selectedBorder)
     ? `shoutout-custom-border border-${selectedBorder}`
@@ -107,7 +102,7 @@ export function ShoutoutCard({
 
   return (
     <article
-      className={`shoutout-card shoutout-card-${size} effect-${selectedEffect} ${borderClass} ${className}`.trim()}
+      className={`shoutout-card shoutout-card-${size} bg-${background} effect-${selectedEffect} ${borderClass} ${className}`.trim()}
       style={cardStyle}
     >
       {backgroundImageUrl && (
@@ -118,8 +113,6 @@ export function ShoutoutCard({
           className="shoutout-bg-image"
         />
       )}
-
-      {showScrim && <div className="shoutout-scrim" aria-hidden="true" />}
 
       {particleCount > 0 && (
         <div className="shoutout-particles" aria-hidden="true">
