@@ -61,7 +61,6 @@ export const pizazzBackgrounds: StudioOption[] = [
 export const backgrounds = [...solidBackgrounds, ...gradientBackgrounds, ...pizazzBackgrounds]
 export const textColors = [
   { id: '#FFFFFF', label: 'White', tier: 'hype' as const },
-  { id: '#FFE59A', label: 'Champagne', tier: 'pizazz' as const },
 ]
 
 export const effects: StudioOption[] = [
