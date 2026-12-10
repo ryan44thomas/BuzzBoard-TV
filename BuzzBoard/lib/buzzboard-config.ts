@@ -56,7 +56,6 @@ export const pizazzBackgrounds: StudioOption[] = [
   { id: 'vip', label: 'VIP', tier: 'pizazz', background: 'url("/backgrounds/vip.webp") center / cover no-repeat' },
   { id: 'stadium', label: 'Stadium', tier: 'pizazz', background: 'url("/backgrounds/stadium.webp") center / cover no-repeat' },
   { id: 'celebration', label: 'Celebration', tier: 'pizazz', background: 'url("/backgrounds/celebration.webp") center / cover no-repeat' },
-  { id: 'comic-book', label: 'Comic Book', tier: 'pizazz', background: 'radial-gradient(ellipse at 30% 22%, rgba(255,219,66,.48), transparent 30%), linear-gradient(135deg, #14326A, #C33D4C 55%, #39215F)' },
 ]
 
 export const backgrounds = [...solidBackgrounds, ...gradientBackgrounds, ...pizazzBackgrounds]
