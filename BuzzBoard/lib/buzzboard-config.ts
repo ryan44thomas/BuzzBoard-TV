@@ -52,9 +52,9 @@ export const pizazzBackgrounds: StudioOption[] = [
   { id: 'birthday', label: 'Birthday', tier: 'pizazz', background: 'url("/backgrounds/birthday.webp") 0 0 / 320px 320px repeat' },
   { id: 'anniversary', label: 'Anniversary', tier: 'pizazz', background: 'url("/backgrounds/anniversary.webp") center / cover no-repeat' },
   { id: 'party-lights', label: 'Party Lights', tier: 'pizazz', background: 'url("/backgrounds/party-lights.webp") center / cover no-repeat' },
-  { id: 'neon-sunset', label: 'Neon Sunset', tier: 'pizazz', background: 'url("/backgrounds/neon-sunset.webp") center / cover no-repeat' },
+  { id: 'neon-sunset', label: 'Neon Sunset', tier: 'pizazz', mobileWideFrame: true, background: 'url("/backgrounds/neon-sunset.webp") center / cover no-repeat' },
   { id: 'vip', label: 'VIP', tier: 'pizazz', background: 'url("/backgrounds/vip.webp") center / cover no-repeat' },
-  { id: 'stadium', label: 'Stadium', tier: 'pizazz', background: 'url("/backgrounds/stadium.webp") center / cover no-repeat' },
+  { id: 'stadium', label: 'Stadium', tier: 'pizazz', mobileWideFrame: true, background: 'url("/backgrounds/stadium.webp") center / cover no-repeat' },
   { id: 'celebration', label: 'Celebration', tier: 'pizazz', background: 'url("/backgrounds/celebration.webp") center / cover no-repeat' },
 ]
 
@@ -141,6 +141,6 @@ export function textColorForBackground(value: string) {
 export const fontNameForId = (id: string) => fonts.find((font) => font.id === id)?.fontFamily ?? 'Inter'
 export const defaultTierStyle = (tier: TierId) => ({
   font: tier === 'standard' ? 'inter' : tier === 'hype' ? 'space-grotesk' : 'orbitron',
-  background: tier === 'standard' ? 'black' : tier === 'hype' ? 'blue-gradient' : 'space',
+  background: tier === 'standard' ? 'black' : tier === 'hype' ? 'blue-gradient' : 'party-lights',
   textColor: '#FFFFFF',
 })
