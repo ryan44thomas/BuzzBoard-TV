@@ -982,3 +982,9 @@
   inset: 18px !important;
   border-radius: 10px;
 }
+
+@media (max-width: 767px) {
+  .shoutout-card-preview.bg-neon-sunset,
+  .shoutout-card-preview.bg-stadium {
+    background-size: 100% 100% !important;
+}
