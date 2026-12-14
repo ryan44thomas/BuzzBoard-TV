@@ -55,7 +55,7 @@ export const pizazzBackgrounds: StudioOption[] = [
   { id: 'neon-sunset', label: 'Neon Sunset', tier: 'pizazz', mobileWideFrame: true, background: 'url("/backgrounds/neon-sunset.webp") center / cover no-repeat' },
   { id: 'vip', label: 'VIP', tier: 'pizazz', background: 'url("/backgrounds/vip.webp") center / cover no-repeat' },
   { id: 'celebration', label: 'Celebration', tier: 'pizazz', background: 'url("/backgrounds/celebration.webp") center / cover no-repeat' },
-  { id: 'stadium', label: 'Stadium', tier: 'pizazz', background: 'url("/backgrounds/stadium.webp") center 35% / cover no-repeat' },
+  { id: 'breaking-news', label: 'Breaking News', tier: 'pizazz', background: 'url("/backgrounds/breaking-news.webp") center / cover no-repeat' },
 ]
 
 export const backgrounds = [...solidBackgrounds, ...gradientBackgrounds, ...pizazzBackgrounds]
