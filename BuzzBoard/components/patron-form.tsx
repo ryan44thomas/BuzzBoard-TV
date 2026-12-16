@@ -228,7 +228,6 @@ async function createPngShoutoutAsset(): Promise<Keepsake> {
       file: new File([blob], 'buzzboard-shoutout.png', { type: 'image/png' }),
       url: URL.createObjectURL(blob),
     }
-  } }
   }
 
   async function createKeepsake(): Promise<Keepsake> {
