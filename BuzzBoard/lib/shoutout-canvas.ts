@@ -127,7 +127,8 @@ export async function drawShoutoutFrame(
   if (bgUrl) {
     const bgImg = await loadImage(bgUrl)
     if (bgImg && bgImg.width > 0 && bgImg.height > 0) {
-      if (repeat && tileSize > 0 && tileSize <= 512) {
+      const isSmallTile = repeat && tileSize > 0 && tileSize <= 256
+      if (isSmallTile) {
         const scale = tileSize / bgImg.width
         const drawW = tileSize
         const drawH = bgImg.height * scale
@@ -207,13 +208,13 @@ export async function drawShoutoutFrame(
   if (logoSrc) {
     const logoImg = await loadImage(logoSrc)
     if (logoImg && logoImg.width > 0 && logoImg.height > 0) {
-     const maxLogoWidth = Math.round(width * 0.18)
-      const maxLogoHeight = Math.round(height * 0.14)
+     const maxLogoWidth = Math.round(width * 0.26)
+      const maxLogoHeight = Math.round(height * 0.20)
       const ratio = Math.min(maxLogoWidth / logoImg.width, maxLogoHeight / logoImg.height)
       const logoW = Math.round(logoImg.width * ratio)
       const logoH = Math.round(logoImg.height * ratio)
-      const padX = 48
-      const padY = 44
+      const padX = 36
+      const padY = 36
 
       ctx.save()
       ctx.globalAlpha = 0.92
