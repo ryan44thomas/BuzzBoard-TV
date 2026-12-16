@@ -168,4 +168,6 @@ export function ShoutoutCard({
           />
         </div>
       )}
+      </article>
+    )
 }
