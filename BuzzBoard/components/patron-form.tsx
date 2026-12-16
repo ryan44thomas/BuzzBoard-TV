@@ -186,59 +186,30 @@ export function PatronForm({ screenId }: { screenId: string }) {
   }
 
 async function createPngShoutoutAsset(): Promise<Keepsake> {
-    if (!previewRef.current) throw new Error('The preview is still preparing. Please try again.')
-    setExportStatus('Preparing a high-resolution PNG...')
+    setExportStatus('Preparing a high-resolution PNG…')
     await document.fonts.ready
-   
-  const imgs = Array.from(previewRef.current.querySelectorAll('img'))
-    await Promise.all(
-      imgs.map(async (img) => {
-        try {
-          if (!img.complete) await img.decode().catch(() => {})
-        } catch {
-          // Keep going if decode isn't supported
-        }
-      }),
-    )
-const replacements: { img: HTMLImageElement; canvas: HTMLCanvasElement }[] = []
-    for (const img of imgs) {
-      const rect = img.getBoundingClientRect()
-      const w = Math.round(rect.width) || img.naturalWidth
-      const h = Math.round(rect.height) || img.naturalHeight
-      if (!w || !h || !img.complete || img.naturalWidth === 0) continue
 
-      const canvas = document.createElement('canvas')
-      canvas.width = w
-      canvas.height = h
-      canvas.className = img.className
-      canvas.style.cssText = img.style.cssText
-      canvas.style.width = `${rect.width || w}px`
-      canvas.style.height = `${rect.height || h}px`
+    const canvas = document.createElement('canvas')
+    canvas.width = 1920
+    canvas.height = 1080
+    const context = canvas.getContext('2d')
+    if (!context) throw new Error('Could not create your image. Please try again.')
 
-      const ctx = canvas.getContext('2d')
-      if (!ctx) continue
-      try {
-        ctx.drawImage(img, 0, 0, w, h)
-        img.replaceWith(canvas)
-        replacements.push({ img, canvas })
-      } catch {
-        // Leave img as-is if drawing fails
-      }
-    }
+    drawShoutoutFrame(context, {
+      message: messageForScreen,
+      senderName: senderName.trim(),
+      tier,
+      background,
+      textColor,
+      font,
+      border,
+      effect,
+      time: 0,
+    })
 
-    const { toBlob } = await import('html-to-image')
-    let blob: Blob | null = null
-    try {
-      blob = await toBlob(previewRef.current, {
-        pixelRatio: 1.5,
-        cacheBust: false,
-        backgroundColor: '#090B12',
-      })
-    } finally {
-      for (const { img, canvas } of replacements) {
-        canvas.replaceWith(img)
-      }
-    }
+    const blob = await new Promise<Blob | null>((resolve) => {
+      canvas.toBlob((b) => resolve(b), 'image/png')
+    })
 
     if (!blob) throw new Error('Could not create your image. Please try again.')
     return {
@@ -246,7 +217,7 @@ const replacements: { img: HTMLImageElement; canvas: HTMLCanvasElement }[] = []
       url: URL.createObjectURL(blob),
     }
   }
-
+  
   async function createKeepsake(): Promise<Keepsake> {
     if (effect === 'static') {
       return createPngShoutoutAsset()
