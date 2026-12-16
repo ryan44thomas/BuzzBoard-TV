@@ -208,16 +208,16 @@ export async function drawShoutoutFrame(
   if (logoSrc) {
     const logoImg = await loadImage(logoSrc)
     if (logoImg && logoImg.width > 0 && logoImg.height > 0) {
-     const maxLogoWidth = Math.round(width * 0.26)
-      const maxLogoHeight = Math.round(height * 0.20)
+     const maxLogoWidth = Math.round(width * 0.34)
+      const maxLogoHeight = Math.round(height * 0.26)
       const ratio = Math.min(maxLogoWidth / logoImg.width, maxLogoHeight / logoImg.height)
       const logoW = Math.round(logoImg.width * ratio)
       const logoH = Math.round(logoImg.height * ratio)
-      const padX = 36
-      const padY = 36
+      const padX = 28
+      const padY = 28
 
       ctx.save()
-      ctx.globalAlpha = 0.92
+      ctx.globalAlpha = 1
       ctx.shadowColor = 'rgba(0, 0, 0, 0.85)'
       ctx.shadowBlur = 14
       ctx.shadowOffsetX = 0
