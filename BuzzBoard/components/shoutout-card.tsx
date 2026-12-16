@@ -27,6 +27,7 @@ export type ShoutoutCardProps = {
   secondsLeft?: number
   price?: string
   className?: string
+  watermark?: 'tv' | 'phone'
 }
 
 const animationDecorations: Record<string, number> = {
@@ -77,6 +78,7 @@ export function ShoutoutCard({
   secondsLeft,
   price,
   className = '',
+  watermark,
 }: ShoutoutCardProps) {
   const selectedBorder = getBorderId(border) || 'none'
   const primaryMarqueeColor = getBorderColor(border) || '#f59e0b'
@@ -102,7 +104,7 @@ export function ShoutoutCard({
 
   return (
     <article
-      className={`shoutout-card shoutout-card-${size} bg-${background} effect-${selectedEffect} ${borderClass} ${className}`.trim()}
+    className={`relative shoutout-card shoutout-card-${size} bg-${background} effect-${selectedEffect} ${borderClass} ${className}`.trim()}
       style={cardStyle}
     >
       {backgroundImageUrl && (
@@ -145,6 +147,26 @@ export function ShoutoutCard({
           <strong>{secondsLeft}</strong>
           <small>SEC</small>
         </span>
+      )}
+      {watermark && (
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute z-20 ${
+            watermark === 'tv'
+              ? 'bottom-5 right-6 opacity-100'
+              : 'bottom-3 right-3.5 opacity-55'
+          }`}
+        >
+          <img
+            src="/logo/buzzboard_transparent.png"
+            alt=""
+            className={
+              watermark === 'tv'
+                ? 'h-12 w-auto object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]'
+                : 'h-7 w-auto object-contain drop-shadow-[0_1px_4px_rgba(0,0,0,0.75)]'
+            }
+          />
+        </div>
       )}
     </article>
   )
