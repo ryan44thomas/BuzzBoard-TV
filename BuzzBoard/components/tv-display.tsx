@@ -173,6 +173,7 @@ export function TvDisplay({ screenId }: { screenId: string }) {
             secondaryBorderColor={parsedShownBorder.secondaryBorderColor}
             contrastScrim={shown.tier === 'pizazz'}
             effect={shown.sub_effect}
+            watermark="tv"
           />
           <div className="slideshow-pips" aria-label={`Sample ${sampleIndex + 1} of ${samples.length}`}>{samples.map((sample, index) => <span key={sample.id} className={index === sampleIndex ? 'is-active' : ''} />)}</div>
         </> : active && parsedActiveBorder && (
@@ -191,6 +192,7 @@ export function TvDisplay({ screenId }: { screenId: string }) {
             contrastScrim={active.tier === 'pizazz'}
             effect={active.sub_effect}
             secondsLeft={secondsLeft}
+            watermark="tv"
           />
         )}
       </section>
