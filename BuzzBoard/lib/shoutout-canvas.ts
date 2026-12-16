@@ -127,7 +127,7 @@ export async function drawShoutoutFrame(
   if (bgUrl) {
     const bgImg = await loadImage(bgUrl)
     if (bgImg && bgImg.width > 0 && bgImg.height > 0) {
-      if (repeat) {
+      if (repeat && tileSize > 0 && tileSize <= 512) {
         const scale = tileSize / bgImg.width
         const drawW = tileSize
         const drawH = bgImg.height * scale
@@ -140,7 +140,6 @@ export async function drawShoutoutFrame(
         drawCoverImage(ctx, bgImg, width, height)
       }
     }
-  }
 
   const borderId = getBorderId(options.border)
   const borderColor = getBorderColor(options.border)
@@ -207,16 +206,20 @@ export async function drawShoutoutFrame(
   if (logoSrc) {
     const logoImg = await loadImage(logoSrc)
     if (logoImg && logoImg.width > 0 && logoImg.height > 0) {
-      const maxLogoWidth = Math.round(width * 0.14)
-      const maxLogoHeight = Math.round(height * 0.1)
+     const maxLogoWidth = Math.round(width * 0.18)
+      const maxLogoHeight = Math.round(height * 0.14)
       const ratio = Math.min(maxLogoWidth / logoImg.width, maxLogoHeight / logoImg.height)
       const logoW = Math.round(logoImg.width * ratio)
       const logoH = Math.round(logoImg.height * ratio)
-      const padX = 44
-      const padY = 40
+      const padX = 48
+      const padY = 44
 
       ctx.save()
-      ctx.globalAlpha = 0.85
+      ctx.globalAlpha = 0.92
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.85)'
+      ctx.shadowBlur = 14
+      ctx.shadowOffsetX = 0
+      ctx.shadowOffsetY = 3
       ctx.drawImage(logoImg, width - logoW - padX, height - logoH - padY, logoW, logoH)
       ctx.restore()
     }
