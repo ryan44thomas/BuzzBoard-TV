@@ -1,5 +1,6 @@
 import {
   backgroundColors,
+  backgroundCss,
   fontNameForId,
   getBorderColor,
   getBorderId,
@@ -16,6 +17,66 @@ export type ShoutoutCanvasOptions = {
   effect?: string
   width?: number
   height?: number
+  logoSrc?: string
+}
+
+const imageCache = new Map<string, Promise<HTMLImageElement | null>>()
+
+function loadImage(src: string): Promise<HTMLImageElement | null> {
+  if (typeof window === 'undefined') return Promise.resolve(null)
+  const existing = imageCache.get(src)
+  if (existing) return existing
+
+  const promise = new Promise<HTMLImageElement | null>((resolve) => {
+    const img = new Image()
+    img.crossOrigin = 'anonymous'
+    img.onload = () => resolve(img)
+    img.onerror = () => resolve(null)
+    img.src = src
+  })
+
+  imageCache.set(src, promise)
+  return promise
+}
+
+function parseBackgroundUrl(cssValue: string): {
+  url: string | null
+  repeat: boolean
+  tileSize: number
+} {
+  const match = cssValue.match(/url\(["']?([^"')]+)["']?\)/i)
+  const url = match?.[1] ?? null
+  const repeat = /repeat(?!-x|-y)?/i.test(cssValue) && !/no-repeat/i.test(cssValue)
+  const sizeMatch = cssValue.match(/\/\s*(\d+)px\s+(\d+)px/i)
+  const tileSize = sizeMatch ? Number(sizeMatch[1]) : 400
+  return { url, repeat, tileSize }
+}
+
+function drawCoverImage(
+  ctx: CanvasRenderingContext2D,
+  img: HTMLImageElement,
+  width: number,
+  height: number
+) {
+  const imgRatio = img.width / img.height
+  const canvasRatio = width / height
+
+  let drawWidth = width
+  let drawHeight = height
+  let offsetX = 0
+  let offsetY = 0
+
+  if (imgRatio > canvasRatio) {
+    drawHeight = height
+    drawWidth = height * imgRatio
+    offsetX = (width - drawWidth) / 2
+  } else {
+    drawWidth = width
+    drawHeight = width / imgRatio
+    offsetY = (height - drawHeight) / 2
+  }
+
+  ctx.drawImage(img, offsetX, offsetY, drawWidth, drawHeight)
 }
 
 function wrapText(
@@ -42,7 +103,7 @@ function wrapText(
   return lines
 }
 
-export function drawShoutoutFrame(
+export async function drawShoutoutFrame(
   canvas: HTMLCanvasElement,
   options: ShoutoutCanvasOptions
 ) {
@@ -60,6 +121,26 @@ export function drawShoutoutFrame(
   gradient.addColorStop(1, endColor)
   ctx.fillStyle = gradient
   ctx.fillRect(0, 0, width, height)
+
+  const cssBg = backgroundCss(options.background)
+  const { url: bgUrl, repeat, tileSize } = parseBackgroundUrl(cssBg)
+  if (bgUrl) {
+    const bgImg = await loadImage(bgUrl)
+    if (bgImg && bgImg.width > 0 && bgImg.height > 0) {
+      if (repeat) {
+        const scale = tileSize / bgImg.width
+        const drawW = tileSize
+        const drawH = bgImg.height * scale
+        for (let y = 0; y < height; y += drawH) {
+          for (let x = 0; x < width; x += drawW) {
+            ctx.drawImage(bgImg, x, y, drawW, drawH)
+          }
+        }
+      } else {
+        drawCoverImage(ctx, bgImg, width, height)
+      }
+    }
+  }
 
   const borderId = getBorderId(options.border)
   const borderColor = getBorderColor(options.border)
@@ -121,6 +202,25 @@ export function drawShoutoutFrame(
   }
 
   ctx.restore()
+
+  const logoSrc = options.logoSrc ?? '/buzzboard_transparent.png'
+  if (logoSrc) {
+    const logoImg = await loadImage(logoSrc)
+    if (logoImg && logoImg.width > 0 && logoImg.height > 0) {
+      const maxLogoWidth = Math.round(width * 0.14)
+      const maxLogoHeight = Math.round(height * 0.1)
+      const ratio = Math.min(maxLogoWidth / logoImg.width, maxLogoHeight / logoImg.height)
+      const logoW = Math.round(logoImg.width * ratio)
+      const logoH = Math.round(logoImg.height * ratio)
+      const padX = 44
+      const padY = 40
+
+      ctx.save()
+      ctx.globalAlpha = 0.85
+      ctx.drawImage(logoImg, width - logoW - padX, height - logoH - padY, logoW, logoH)
+      ctx.restore()
+    }
+  }
 }
 
 export const drawShoutoutCanvas = drawShoutoutFrame
