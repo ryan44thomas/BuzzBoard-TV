@@ -189,17 +189,46 @@ async function createPngShoutoutAsset(): Promise<Keepsake> {
     if (!previewRef.current) throw new Error('The preview is still preparing. Please try again.')
     setExportStatus('Preparing a high-resolution PNG...')
     await document.fonts.ready
+   const imgs = Array.from(previewRef.current.querySelectorAll('img'))
+    const originalSrcs = imgs.map((img) => img.getAttribute('src') ?? '')
+    await Promise.all(
+      imgs.map(async (img) => {
+        try {
+          if (!img.complete) await img.decode().catch(() => {})
+          const res = await fetch(img.src)
+          const imgBlob = await res.blob()
+          const dataUrl = await new Promise<string>((resolve) => {
+            const reader = new FileReader()
+            reader.onloadend = () => resolve(reader.result as string)
+            reader.readAsDataURL(imgBlob)
+          })
+          img.src = dataUrl
+        } catch {
+          // Keep original src if fetch fails
+        }
+      }),
+    )
+
     const { toBlob } = await import('html-to-image')
-    const blob = await toBlob(previewRef.current, {
-      pixelRatio: 1.5,
-      cacheBust: true,
-      backgroundColor: '#090B12',
-    })
+    let blob: Blob | null = null
+    try {
+      blob = await toBlob(previewRef.current, {
+        pixelRatio: 1.5,
+        cacheBust: true,
+        backgroundColor: '#090B12',
+      })
+    } finally {
+      imgs.forEach((img, i) => {
+        if (originalSrcs[i]) img.src = originalSrcs[i]
+      })
+    }
+
     if (!blob) throw new Error('Could not create your image. Please try again.')
     return {
       file: new File([blob], 'buzzboard-shoutout.png', { type: 'image/png' }),
       url: URL.createObjectURL(blob),
     }
+  } }
   }
 
   async function createKeepsake(): Promise<Keepsake> {
@@ -499,6 +528,7 @@ async function saveShoutoutToDevice(file: File, url: string) {
             border={border === 'double-color-marquee' ? `${border}:${borderValue}` : border}
             contrastScrim={tier === 'pizazz' || background.startsWith('pizazz')}
             effect={effect}
+            watermark="phone"
           />
         </div>
         <div className="active-tier-row">
