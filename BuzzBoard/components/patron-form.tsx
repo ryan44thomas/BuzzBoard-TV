@@ -192,10 +192,9 @@ async function createPngShoutoutAsset(): Promise<Keepsake> {
     const canvas = document.createElement('canvas')
     canvas.width = 1920
     canvas.height = 1080
-    const context = canvas.getContext('2d')
-    if (!context) throw new Error('Could not create your image. Please try again.')
 
-    drawShoutoutFrame(context, {
+
+    drawShoutoutFrame(canvas, {
       message: messageForScreen,
       senderName: senderName.trim(),
       tier,
