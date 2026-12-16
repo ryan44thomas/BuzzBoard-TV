@@ -148,17 +148,17 @@ export function ShoutoutCard({
           <small>SEC</small>
         </span>
       )}
-      {watermark && (
+     {watermark && (
         <div
           aria-hidden="true"
           className={`pointer-events-none absolute z-20 ${
             watermark === 'tv'
               ? 'bottom-5 right-6 opacity-100'
-              : 'bottom-3 right-3.5 opacity-55'
+              : 'bottom-3 right-3.5 opacity-65'
           }`}
         >
           <img
-            src="/logo/buzzboard_transparent.png"
+            src={watermark === 'tv' ? '/logo.png' : '/buzzboard_transparent.png'}
             alt=""
             className={
               watermark === 'tv'
@@ -168,6 +168,4 @@ export function ShoutoutCard({
           />
         </div>
       )}
-    </article>
-  )
 }
