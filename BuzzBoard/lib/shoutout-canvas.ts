@@ -140,6 +140,7 @@ export async function drawShoutoutFrame(
         drawCoverImage(ctx, bgImg, width, height)
       }
     }
+  }
 
   const borderId = getBorderId(options.border)
   const borderColor = getBorderColor(options.border)
