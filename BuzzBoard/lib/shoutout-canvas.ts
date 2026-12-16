@@ -52,13 +52,63 @@ function parseBackgroundUrl(cssValue: string): {
   return { url, repeat, tileSize }
 }
 
+function detectVerticalContentCrop(img: HTMLImageElement): {
+  sy: number
+  sh: number
+} {
+  try {
+    const sampleW = 64
+    const sampleH = Math.max(1, Math.round((img.height / img.width) * sampleW))
+    const probe = document.createElement('canvas')
+    probe.width = sampleW
+    probe.height = sampleH
+    const pCtx = probe.getContext('2d')
+    if (!pCtx) return { sy: 0, sh: img.height }
+
+    pCtx.drawImage(img, 0, 0, sampleW, sampleH)
+    const { data } = pCtx.getImageData(0, 0, sampleW, sampleH)
+
+    const rowBrightness = (y: number) => {
+      let sum = 0
+      for (let x = 0; x < sampleW; x++) {
+        const idx = (y * sampleW + x) * 4
+        sum += data[idx] + data[idx + 1] + data[idx + 2]
+      }
+      return sum / (sampleW * 3)
+    }
+
+    let topRow = 0
+    while (topRow < sampleH - 1 && rowBrightness(topRow) < 18) topRow++
+
+    let bottomRow = sampleH - 1
+    while (bottomRow > topRow && rowBrightness(bottomRow) < 18) bottomRow--
+
+    const croppedSampleH = bottomRow - topRow + 1
+    if (croppedSampleH < sampleH * 0.3 || croppedSampleH > sampleH * 0.92) {
+      return { sy: 0, sh: img.height }
+    }
+
+    const scaleY = img.height / sampleH
+    return {
+      sy: Math.round(topRow * scaleY),
+      sh: Math.round(croppedSampleH * scaleY),
+    }
+  } catch {
+    return { sy: 0, sh: img.height }
+  }
+}
+
 function drawCoverImage(
   ctx: CanvasRenderingContext2D,
   img: HTMLImageElement,
   width: number,
   height: number
 ) {
-  const imgRatio = img.width / img.height
+  const { sy, sh } = detectVerticalContentCrop(img)
+  const sx = 0
+  const sw = img.width
+
+  const srcRatio = sw / sh
   const canvasRatio = width / height
 
   let drawWidth = width
@@ -66,15 +116,18 @@ function drawCoverImage(
   let offsetX = 0
   let offsetY = 0
 
-  if (imgRatio > canvasRatio) {
+  if (srcRatio > canvasRatio) {
     drawHeight = height
-    drawWidth = height * imgRatio
+    drawWidth = height * srcRatio
     offsetX = (width - drawWidth) / 2
   } else {
     drawWidth = width
-    drawHeight = width / imgRatio
+    drawHeight = width / srcRatio
     offsetY = (height - drawHeight) / 2
   }
+
+  ctx.drawImage(img, sx, sy, sw, sh, offsetX, offsetY, drawWidth, drawHeight)
+}
 
   ctx.drawImage(img, offsetX, offsetY, drawWidth, drawHeight)
 }
