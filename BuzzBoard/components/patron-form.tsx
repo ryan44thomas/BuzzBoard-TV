@@ -200,13 +200,45 @@ async function createPngShoutoutAsset(): Promise<Keepsake> {
         }
       }),
     )
+const replacements: { img: HTMLImageElement; canvas: HTMLCanvasElement }[] = []
+    for (const img of imgs) {
+      const rect = img.getBoundingClientRect()
+      const w = Math.round(rect.width) || img.naturalWidth
+      const h = Math.round(rect.height) || img.naturalHeight
+      if (!w || !h || !img.complete || img.naturalWidth === 0) continue
+
+      const canvas = document.createElement('canvas')
+      canvas.width = w
+      canvas.height = h
+      canvas.className = img.className
+      canvas.style.cssText = img.style.cssText
+      canvas.style.width = `${rect.width || w}px`
+      canvas.style.height = `${rect.height || h}px`
+
+      const ctx = canvas.getContext('2d')
+      if (!ctx) continue
+      try {
+        ctx.drawImage(img, 0, 0, w, h)
+        img.replaceWith(canvas)
+        replacements.push({ img, canvas })
+      } catch {
+        // Leave img as-is if drawing fails
+      }
+    }
 
     const { toBlob } = await import('html-to-image')
-    const blob = await toBlob(previewRef.current, {
-      pixelRatio: 1.5,
-      cacheBust: false,
-      backgroundColor: '#090B12',
-    })
+    let blob: Blob | null = null
+    try {
+      blob = await toBlob(previewRef.current, {
+        pixelRatio: 1.5,
+        cacheBust: false,
+        backgroundColor: '#090B12',
+      })
+    } finally {
+      for (const { img, canvas } of replacements) {
+        canvas.replaceWith(img)
+      }
+    }
 
     if (!blob) throw new Error('Could not create your image. Please try again.')
     return {
