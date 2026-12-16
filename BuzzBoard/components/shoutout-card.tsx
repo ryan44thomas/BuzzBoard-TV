@@ -135,8 +135,8 @@ export function ShoutoutCard({
         )}
       </div>
 
-      {tier && (
-        <span className="shoutout-tier">
+        {tier && watermark !== 'phone' && (
+      <span className="shoutout-tier">
           {tier.toUpperCase()}
           {price ? ` · ${price}` : ''}
         </span>
