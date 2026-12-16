@@ -193,8 +193,7 @@ async function createPngShoutoutAsset(): Promise<Keepsake> {
     canvas.width = 1920
     canvas.height = 1080
 
-
-    drawShoutoutFrame(canvas, {
+    await drawShoutoutFrame(canvas, {
       message: messageForScreen,
       senderName: senderName.trim(),
       tier,
@@ -204,6 +203,7 @@ async function createPngShoutoutAsset(): Promise<Keepsake> {
       border,
       effect,
       time: 0,
+      logoSrc: '/buzzboard_transparent.png',
     })
 
     const blob = await new Promise<Blob | null>((resolve) => {
